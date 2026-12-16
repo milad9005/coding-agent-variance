@@ -1,0 +1,12 @@
+flaky pairs (n=1074), pass@1 51.7, oracle pass@5 100.0
+  random among non-crash, non-empty runs           gain +2.68 pp  CI [2.02, 3.37]
+  smallest patch (non-crash, non-empty)            gain -9.13 pp  CI [-11.81, -6.61]
+  largest patch (non-crash, non-empty)             gain +8.33 pp  CI [5.75, 11.02]
+  medoid (pre-registered)                          gain +6.29 pp  CI [4.01, 8.49]
+  medoid among non-crash, non-empty only           gain +7.12 pp  CI [4.9, 9.39]
+all pairs (n=3509), pass@1 46.5, oracle pass@5 61.2
+  random among non-crash, non-empty runs           gain +0.82 pp  CI [0.61, 1.05]
+  smallest patch (non-crash, non-empty)            gain -2.79 pp  CI [-3.6, -2.0]
+  largest patch (non-crash, non-empty)             gain +2.55 pp  CI [1.74, 3.36]
+  medoid (pre-registered)                          gain +1.93 pp  CI [1.2, 2.62]
+  medoid among non-crash, non-empty only           gain +2.18 pp  CI [1.5, 2.89]

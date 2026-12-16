@@ -1,0 +1,346 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{xurl}
+\emergencystretch=3em
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?},pdfauthor={Milad Shabani}}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\title{Same Agent, Same Task, Different Outcome:\\What Can a Harness Recover from Coding-Agent Run-to-Run Variance?}
+\author{Milad Shabani\\Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The same coding agent, run five times on the same task, often succeeds in some runs and fails in others. On public leaderboard data with five runs per agent and task (two SWE-rebench sets with 48 configurations and the Terminal-Bench~2.0 leaderboard with 67), we audit which simple harness policies recover that variance with the agent's model held fixed, comparing each finding with a null model or noise baseline. 28--36\% of (agent, task) pairs are flaky, pass@5 exceeds pass@1 by 13 to 18 points, and on about 100 tasks, telling two harness variants apart by 3 points takes 12 to 15 runs each. No schedule-based restart beats letting runs finish at equal budget on any dataset: a running attempt is a better bet than a fresh one, even where slow runs fail more often; only visible failures such as timeouts are worth retrying. Failed runs miss or add edit regions 10 to 12 points more often than successful siblings do. Choosing one of five runs without executing tests, patch-size heuristics and learned selectors recover at most 16\% of the gap; 2026 LLM judges, a newer generation than the agents they judge, recover 39--49\%, but a judge released before the tasks recovers 26\%, so part of the newer judges' advantage may come from exposure to the tasks or from their strength. Finally, an agent's runs on a task are more all-or-nothing than its strength predicts, so five runs of one agent cover 6 to 8 points fewer tasks than an additive model expects, while one run each of five agents covers what it expects. We release code, data and a tool that runs these checks on any table of repeated runs.
+\end{abstract}
+
+\section{Introduction}
+
+Coding agents are stochastic. The same model, scaffold and task can produce a correct patch in one run and a wrong one in the next. Leaderboards report pass@1, and earlier work has shown that a single run is a noisy estimate of agent quality~\cite{bjarnason2026randomness}. The variance is also an opportunity: if one run in five succeeds, the capability is there, and a harness that recovered part of the pass@1 to pass@5 gap would raise success without changing the model.
+
+This paper asks how much of that gap the simplest harness policies recover, and why (Figure~\ref{fig:overview}). We use only public data in which each agent configuration ran each task five times, and we evaluate restarts and cutoffs, early-stopping signals, process rules, and the selection of one run among several. For every claim we report the comparison that could make it fail: a success-versus-success baseline for where failures edit, an additive null for the coverage of repeated and mixed runs, a grader-noise check for flakiness, and a common, task-clustered comparator for every selector.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_overview.pdf}
+\caption{Overview. (a) pass@k of the same agent configuration over $k$ runs, averaged over (agent, task) pairs: a single run leaves 13 to 18 points on the table. (b) Share of that gap recovered by choosing one of the five runs without executing tests (95\% CIs over tasks): run-level selectors recover at most a sixth, 2026 LLM judges that read the patches two fifths to one half, and a judge released before the tasks a quarter (see Section~\ref{sec:select} on contamination). Restart schedules are not shown: they cannot exceed pass@1 and never beat letting runs finish (Section~\ref{sec:restarts}).}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{The size of the variance (Section~\ref{sec:size}).} 28--36\% of pairs are flaky on three datasets; pass@k rises steadily to $k=5$; grades of identical patches always agree.
+\item \textbf{Restarts and early stopping (Section~\ref{sec:restarts}).} An offline replay of schedule-based restarts at equal budget. No cutoff or Luby unit beats letting runs finish, on any dataset, including one where slow runs are less likely to succeed, because continuing a run beats starting a fresh one in the remaining budget.
+\item \textbf{Why failed runs fail (Section~\ref{sec:why}).} Against a success-versus-success baseline, failed runs more often miss or add edit regions (10--12 points); editing a place no success touched is rare. Process differences are small.
+\item \textbf{Selection without tests (Section~\ref{sec:select}).} Heuristics, three learned selectors and LLM judges, on the same groups with one comparator. Run-level signals recover at most a sixth of the gap; off-the-shelf 2026 LLM judges, which are newer than the agents, recover two fifths to one half, and a judge released before the tasks a quarter, so part of the 2026 judges' advantage may come from exposure or strength.
+\item \textbf{Diversity across agents (Section~\ref{sec:diversity}).} Mixing agents covers what an additive model of strength and difficulty predicts; repeating one agent covers 6--8 points less, because its runs on a task are more all-or-nothing than the model expects.
+\item \textbf{A tool.} \texttt{variance\_audit.py} computes the outcome-level checks on any table of repeated runs (Appendix~\ref{app:tool}).
+\end{itemize}
+
+\section{Data and method}
+\label{sec:data}
+
+\paragraph{SWE-rebench.} We use the public SWE-rebench leaderboard trajectories~\cite{badertdinov2025swerebench}. The \nolinkurl{python_spring2026} set has 18,468 runs of 36 configurations on 110 Python tasks created between March and May 2026; 32 configurations have exactly five runs on at least 106 of the tasks (28 of them on all 110), giving 3,509 (configuration, task) pairs. Configurations combine a scaffold (Claude Code, Codex CLI, Cursor, Junie, and a SWE-agent-style scaffold~\cite{yang2024sweagent} used by 28 of them) with 27 model identifiers (25 distinct models). The newest agent models are Claude Opus~5, Claude Fable~5, Claude Sonnet~5 and GPT-5.6. The \nolinkurl{multilingual_2026_07} set has 8,880 runs of 16 configurations on 111 tasks from May and June 2026 (Rust 25, TypeScript 24, Java 21, Go 21 and Python 20), 1,776 pairs; we also report its 91 non-Python tasks separately. Eight of its 16 configurations repeat a scaffold family and model from the Python set, so the 48 configurations are about 40 distinct setups. Each run has the hidden-test resolved label, the final patch, the exit status, and the trajectory with tool calls. We used dataset revision \texttt{ed7fa38} (downloaded on 14 December 2026).
+
+\paragraph{Terminal-Bench 2.0.} The Terminal-Bench~2.0 leaderboard~\cite{merrill2026terminalbench} requires at least five trials per task. After dropping 26 trials with infrastructure errors and keeping configurations with at least 30 tasks, we have 28,370 trials: 67 configurations, 89 tasks, 5,674 pairs. Terminal tasks have no patches, so only the outcome-level analyses run here. 26 of the 73 submitted configurations pool several submission jobs; we report a single-job sensitivity that keeps one job per configuration (43 configurations still meet the filters). We used repository revision \texttt{572b261} (fetched on 15 December 2026).
+
+\paragraph{Analysis record.} We wrote a plan with a kill or replication condition before most analyses (Appendix~\ref{app:record}). The public repository is a single snapshot of plans and results, so the order in which they were written cannot be checked from it. The record is not uniform: the first two plans were committed together with their results, some analyses were added later, and two planned tests turned out to be uninformative and were replaced by stronger ones. Appendix~\ref{app:record} lists every analysis with its date, whether it was planned before its data, and what changed.
+
+\paragraph{Statistics.} Unless stated otherwise, confidence intervals are 95\% bootstrap intervals~\cite{efron1993bootstrap} that resample tasks (2,000 resamples; 1,000 for the diversity gain, continue-versus-fresh, timeout-retry and judge-subgroup analyses, 300 for the judge odds, and 200 for the refitted additive model and the restart curves), because pairs of different agents on the same task are correlated. pass@k uses the unbiased estimator~\cite{chen2021codex}. A pair is flaky if its five runs have mixed outcomes.
+
+\section{How large is the variance?}
+\label{sec:size}
+
+\begin{table}[t]
+\centering
+\caption{Run-to-run variance. Flaky: the five runs of a pair have mixed outcomes. Brackets: 95\% CI over tasks.}
+\label{tab:size}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}
+\toprule
+ & Python & Multilingual & Multilingual, non-Python & Terminal-Bench 2 \\
+\midrule
+Pairs / configs / tasks & 3,509 / 32 / 110 & 1,776 / 16 / 111 & 1,456 / 16 / 91 & 5,674 / 67 / 89 \\
+Flaky pairs (\%) & 30.6 [26.5, 34.6] & 35.6 [31.7, 39.6] & 34.3 [30.2, 38.5] & 28.4 [25.6, 31.4] \\
+pass@1 & 46.5 & 49.6 & 51.4 & 65.0 \\
+pass@2 & 53.9 & 58.5 & 59.9 & 71.9 \\
+pass@3 & 57.4 & 62.9 & 64.0 & 74.8 \\
+pass@5 & 61.2 & 67.3 & 68.0 & 77.7 \\
+Gap pass@5 $-$ pass@1 & 14.8 [12.7, 16.9] & 17.6 [15.6, 19.8] & 16.6 [14.5, 19.0] & 12.7 [11.3, 14.3] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Roughly one pair in three is flaky on all three datasets (Table~\ref{tab:size}), and most of the pass@5 gain is already there at $k=2$ or 3. Restricting Terminal-Bench to a single submission job per configuration (43 configurations) gives 29.6\% flaky pairs and a gap of 13.8 points, so pooling jobs does not create the effect. Nor is it specific to one scaffold: the commercial CLI agents in SWE-rebench (Claude Code, Codex CLI, Cursor) have 28\% (Python) and 29\% (multilingual) flaky pairs, against 31\% and 37\% for the SWE-agent-style configurations.
+
+The variance matters for evaluation. The run-to-run standard deviation of one configuration's single-run score on about 100 tasks is 2.6 points in Python, 2.8 in multilingual and 2.9 on Terminal-Bench (medians over configurations). Comparing two harness variants on the same 100 or so tasks with 80\% power therefore needs 12 to 15 runs per variant (fewer on a larger task set, since the variance falls with the number of tasks) to detect a 3-point difference; five runs per variant resolve about 5 points.
+
+Grading noise does not explain the flakiness we can check. Across both SWE-rebench sets, 310 groups of runs produced identical patches for the same task (after whitespace normalization), and the grades agreed in every group. This rules out grader noise only for repeated patches; we did not regrade unique patches.
+
+\section{Can restarts or early stopping recover it?}
+\label{sec:restarts}
+
+Restarts are the classic answer to heavy-tailed run times in randomized search~\cite{luby1993optimal,gomes1998boosting}: if some runs wander, cut them and start over. Luby's universal schedule is within a logarithmic factor of the best fixed cutoff when success is recognisable on completion. A coding agent's success is not recognisable: a run that finishes with a wrong patch looks like one that finishes with a right one. We therefore evaluate restarts empirically.
+
+\paragraph{Setup.} For each pair we treat its five observed runs as the run-length distribution (tool calls as cost on SWE-rebench, agent execution time on Terminal-Bench) and compute the expected success of each policy under a budget of 1, 2 or 3 times the configuration's median run length. A run that exceeds the current cap is aborted and leaves no patch. Policies: B0, one run within the budget; B1, retry after a detectable crash and discard the crashed run's patch; B1f, the same but keep the latest crashed run's patch and submit it if no later run completes; F, a fixed cutoff with restarts; L, Luby restarts with a unit. Cutoffs and units range from 0.125 to 3 times the median, so ``never restart'' is always available. Drawing restarted runs from the same five observed runs is a plug-in estimate; as noted in the plan, it tends to understate restart gains, because a restarted run cannot be better than the pair's observed runs. We report both the cross-fitted choice (chosen on half the tasks, evaluated on the other half~\cite{chernozhukov2018dml}) and the full curves.
+
+\begin{table}[t]
+\centering
+\caption{Restart policies minus B1f (retry on crash, keep the crashed patch as fallback), pooled over configurations, in points of expected success. Cutoff and Luby unit cross-fitted over a grid that includes ``never restart''. The last column shows Luby at a fixed unit of one median to explain the earlier draft's $-$14 point result.}
+\label{tab:restarts}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrr}
+\toprule
+Data & Budget & B1 (discard crashed patch) & Fixed cutoff & Luby (cross-fitted) & Luby, unit = 1 median \\
+\midrule
+Python & 2$\times$ & $-$1.02 [$-$1.45, $-$0.67] & $-$0.05 & $-$0.05 & $-$14.6 \\
+ & 3$\times$ & $-$1.06 [$-$1.51, $-$0.70] & $-$0.24 & $-$0.24 & $-$14.8 \\
+Multilingual & 2$\times$ & 0.00 & $-$0.07 & $-$0.07 & $-$15.0 \\
+ & 3$\times$ & 0.00 & $-$0.54 & $-$0.54 & $-$14.8 \\
+Terminal-Bench 2 & 2$\times$ & $-$0.19 [$-$0.25, $-$0.14] & $-$0.11 & $-$0.06 & $-$10.7 \\
+ & 3$\times$ & $-$0.13 [$-$0.17, $-$0.10] & $-$0.28 & $-$0.28 & $-$13.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_restarts.pdf}
+\caption{(a) Expected success of fixed cutoffs (solid) and Luby restarts (dashed) relative to letting runs finish, as a function of the cutoff or unit, at a budget of three median runs. Every curve peaks where restarts never trigger. (b) Among runs still going at the cut point, the chance that the run itself succeeds within the budget minus the chance that one fresh run started at the cut does (95\% CIs over tasks).}
+\label{fig:restarts}
+\end{figure}
+
+\paragraph{Result.} No tested schedule beats retry-on-crash with a fallback (Table~\ref{tab:restarts}, Figure~\ref{fig:restarts}a). Fixed-cutoff curves rise monotonically with the cutoff; Luby curves are not monotone (at twice the budget, a unit of 0.75 medians does worse than 0.5 because the third, doubled attempt no longer fits), but every curve peaks where restarts never trigger. The cross-fitted policies lose 0.05 to 0.5 points because they sometimes pick a cutoff below the peak. A cutoff at one median costs 11 to 15 points; an earlier version of this analysis reported that point as ``Luby loses 14 points'' because its grid stopped at one median. Crash handling matters little. In Python, about 260 crash-coded runs were in fact resolved (most are context-exhaustion exits of the SWE-agent-style scaffold; some \texttt{init} statuses of one CLI agent look like labelling errors), so discarding the patch of a crashed run (B1) loses 1.0 point against keeping it as a fallback (B1f); but B1f beats simply submitting the first run (B0) by only 0.16 to 0.29 points. Multilingual has almost no crash statuses, so there the policies coincide.
+
+\paragraph{Why: long runs are not failing runs.} Restarts pay off when a run that is still going is less likely to succeed than a fresh one. Within flaky pairs, the opposite holds. Runs longer than their pair's median succeed more often than shorter siblings: by 8.6 points [3.4, 13.5] in Python, 2.2 [$-$2.7, 7.1] in multilingual and 5.8 [0.9, 10.7] on its non-Python tasks. Runs still going at the configuration's median length succeed at the pair's average rate (+1.4 [$-$0.6, 3.4] in Python, +2.0 [$-$0.04, 4.1] in multilingual). The comparison a restart actually faces is between continuing the run and starting a fresh one in the remaining budget (Table~\ref{tab:fresh}); continuing wins at every cut point we tried, by 0.4 to 24 points at a budget of three medians (Figure~\ref{fig:restarts}b) and by up to 31 points at two.
+
+\begin{table}[t]
+\centering
+\caption{Runs still going at a cut point: probability that the run itself succeeds within the budget, against one fresh run of the same pair started at the cut (run-weighted, no crash retry). Budget 3 times the configuration's median cost. Brackets: 95\% CI over tasks of the difference.}
+\label{tab:fresh}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Data & Cut point & Continue & Fresh run & Difference \\
+\midrule
+Python & 0.5$\times$ median & 45.2 & 44.4 & +0.8 [0.5, 1.0] \\
+ & 1$\times$ median & 41.4 & 37.1 & +4.3 [2.8, 5.9] \\
+ & 1.5$\times$ median & 35.8 & 12.3 & +23.5 [16.7, 30.4] \\
+Multilingual & 1$\times$ median & 42.2 & 38.4 & +3.8 [2.5, 5.0] \\
+Terminal-Bench 2 & 0.5$\times$ median & 53.2 & 50.3 & +2.9 [2.2, 3.5] \\
+ & 1$\times$ median & 42.4 & 33.5 & +8.9 [7.2, 10.5] \\
+ & 1.5$\times$ median & 32.3 & 11.7 & +20.6 [17.6, 24.4] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{A harder test: Terminal-Bench.} Terminal-Bench is the case where restarts should have their best chance. 13\% of trials end at the agent timeout, and in flaky pairs a trial still running at the configuration's median time succeeds 2.7 points less often than the pair's average trial ([$-$4.5, $-$1.0]), 6.5 points less at 1.5 times the median and 7.9 points less at twice the median. Longer trials succeed 11.5 points less often than shorter siblings ([$-$16.3, $-$6.6]); without timed-out trials the difference vanishes ($-$0.4 [$-$4.0, 3.2]), so the decline is the timeout. Even so, no schedule helps (Table~\ref{tab:restarts}): every curve again peaks at ``never restart''. A slow trial is worse than the average trial, but still better than a fresh trial that has to finish in what is left of the budget (42.4\% vs 33.5\% when cutting at the median with three medians of budget, Table~\ref{tab:fresh}). A restart policy would have to recognise which trial to cut, which is what a learned monitor does~\cite{wang2026failfast}; \citet{shi2026hardissue} find that current trajectory-based predictors mostly predict the task and the model rather than the run.
+
+\paragraph{One detectable failure that does pay.} On Terminal-Bench, a timeout is visible to the harness, and 17\% of timed-out trials still pass when graded. Retrying once after a timeout, and submitting the second trial's result, raises success from 65.0\% to 66.1\% (+1.1 points [0.8, 1.4]) at 1.3 times the expected spend; on SWE-rebench, retrying after a crash adds only 0.2 to 0.3 points over submitting the first run. Budgets in multiples of the configuration's median are coarse on Terminal-Bench, where task lengths vary widely: at three medians, all five trials of 5.6\% of pairs exceed the budget.
+
+\paragraph{Scope.} This is a statement about blind, schedule-based restarts. A learned monitor that predicts failure from the trajectory prefix can do better than cold restarts~\cite{wang2026failfast}, and stopping early after the agent's own tests pass can save compute~\cite{yang2026anytime}. Both use information our policies do not.
+
+\section{Why do failed runs fail?}
+\label{sec:why}
+
+\paragraph{Where failed runs edit.} If failures were the agent getting lost in the wrong part of the code, a harness could steer it. For each flaky pair with at least two successes, we compare a run's edited regions (source files and hunk contexts, with generated, vendored and cache paths removed) with a reference set of successful runs of the same pair. A success is compared with the other successes, and a failure with a random subset of the same size, so both face the same reference. Table~\ref{tab:where} reports four indicators.
+
+\begin{table}[t]
+\centering
+\caption{Edited regions of failed runs minus successful runs of the same pair, each compared with other successful runs of that pair (every leave-one-success-out reference, averaged; pairs weighted equally). Exact: same regions as those at least half the reference runs edit. Missing: lacks one of those regions. Added: edits a region no reference run edits. Wrong place: no region in common with any reference run. Points; 95\% CI over tasks. Pairs with 2--4 successes and at least one failed run with a source patch.}
+\label{tab:where}
+\small
+\begin{tabular}{lrr}
+\toprule
+Failed minus successful (points) & Python (760 pairs) & Multilingual (473 pairs) \\
+\midrule
+Exact majority regions & $-$10.5 [$-$14.8, $-$6.7] & $-$11.2 [$-$15.9, $-$6.8] \\
+Missing a majority region & +10.1 [6.3, 14.0] & +11.9 [8.1, 16.0] \\
+Adding an unseen region & +9.8 [5.2, 14.9] & +11.0 [5.9, 16.3] \\
+Wrong place (no region in common) & +4.9 [2.8, 7.4] & +6.4 [3.3, 10.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Successful patches of the same task vary too: about half of them do not edit exactly the regions most other successes edit. Against that baseline, failed runs are 10--12 points more likely to miss a region the successes agree on and 10--11 points more likely to add a region no success touched. Editing a place no success touched at all is rare (6\% of failed runs in Python and 10\% in multilingual, against 1--3\% of successes). Among patches we can compare, failures therefore more often omit or add regions relative to successful siblings, consistent with the observation that most failing trajectories reach the correct functions~\cite{kim2026coherence}. Hunk-level regions say nothing about the content of a change or whether an edit was necessary.
+
+\paragraph{Process.} We compare failed and successful runs of the same pair on testing behaviour. Detecting the last edit requires recognising edit tool calls, which fails for many Codex, Junie and SWE-agent-style runs, so we keep only pairs in which every run with a source patch has at least one detected edit (665 of 1,074 flaky Python pairs, 309 of 633 multilingual). Failed runs ran the tests after their last edit 1.8 points less often in Python ([$-$4.6, 0.9], equivalent to zero within $\pm$5 points) and 2.9 points less often in multilingual ([$-$6.3, 0.2]). Including crash-coded runs widens the Python gap to 6.0 points [$-$8.9, $-$3.1], because crashed runs often stop before testing. Reproduction scripts and the number of tool calls do not differ. These are observational differences between runs of the same agent; they do not show what a mandated process rule would do. They agree with \citet{shi2026hardissue}, who find that trajectory-based failure predictors mostly learn task difficulty and agent ability rather than a within-run signal.
+
+\section{Can you pick the winner without tests?}
+\label{sec:select}
+
+If the harness has five runs, it can submit one. With the hidden tests it would pick a success whenever one exists (pass@5). Without them it must guess. We measure a selector by its gain over a random pick, averaged over all pairs, as a share of the pass@1 to pass@5 gap; only flaky pairs contribute.
+
+\paragraph{Selectors.} \emph{Heuristics:} a random non-empty patch; the largest or smallest patch (changed lines in the full patch); the medoid (the patch most similar to the others, a consensus rule related to self-consistency~\cite{wang2022selfconsistency} and AlphaCode's clustering~\cite{li2022alphacode}). \emph{Learned:} logistic regression and boosted stumps over per-run features of the patch and the trajectory (sizes, counts and exit status, with missing-value indicators and within-group ranks; 59 columns in Python, 54 in multilingual), trained on other tasks with 5-fold cross-fitting grouped by task; and a conditional logit that is trained only on flaky groups with a within-group softmax, so it can only learn what separates siblings. \emph{LLM judges:} Claude Sonnet~5.5 (\texttt{claude-sonnet-5-5}, through the Claude Code CLI with tools disabled) and GPT-6.2 (\texttt{gpt-6.2-sol}, medium reasoning effort, through the Codex CLI in a read-only sandbox) read the issue and the distinct non-empty patches and pick one, with no tests and no trajectories; Claude Opus~4.5, released in November 2025 and therefore unable to have seen any task in our data, serves as a judge that is free of contamination by construction. Both 2026 judges are a newer generation than every agent they judge, so this is selection by a stronger reviewer model, not by the agent's own model. Judges were run on 240 flaky groups per dataset, sampled about equally per configuration; estimates are reweighted to each configuration's share of flaky pairs. Sonnet~5.5 and GPT-6.2 each saw two orderings of the candidates (original and reversed), and we average the two; Opus~4.5 saw the original order only. Patches longer than 12,000 characters were truncated, which affected 41 of 240 groups in Python and 78 in multilingual.
+
+\begin{table}[t]
+\centering
+\caption{Selection among five runs without tests: gain over a random pick, averaged over all pairs (points), and share of the pass@1 to pass@5 gap. Brackets: 95\% CI over tasks. ``$-$ largest'': paired difference with the largest-patch rule on the same groups.}
+\label{tab:select}
+\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Python (gap 14.8)} & \multicolumn{3}{c}{Multilingual (gap 17.6)} \\
+Selector & gain & share & $-$ largest & gain & share & $-$ largest \\
+\midrule
+Random non-empty & +0.4 & 3\% & & +0.1 & 1\% & \\
+Smallest patch & $-$3.1 & $-$21\% & & $-$2.1 & $-$12\% & \\
+Medoid & +1.9 & 13\% & & +0.5 & 3\% & \\
+Largest patch & +2.1 & 14\% [5, 22] & & +1.9 & 11\% [1, 20] & \\
+Logistic (cross-fitted) & +1.8 & 12\% & $-$0.2 [$-$1.4, 0.9] & +0.6 & 3\% & $-$1.4 [$-$3.0, 0.4] \\
+Boosted stumps & +2.3 & 16\% & +0.2 [$-$1.0, 1.6] & +0.5 & 3\% & $-$1.4 [$-$3.4, 0.5] \\
+Conditional logit (flaky groups) & +2.4 & 16\% & +0.3 [$-$0.6, 1.3] & +0.9 & 5\% & $-$1.0 [$-$2.7, 0.6] \\
+Judge: Claude Sonnet 5.5 & +7.2 & 49\% [36, 61] & +4.6 [2.0, 7.2] & +6.9 & 39\% [26, 52] & +6.2 [3.1, 9.2] \\
+Judge: GPT-6.2 & +6.5 & 44\% [30, 60] & +3.9 [1.3, 6.5] & +8.6 & 49\% [37, 62] & +8.0 [4.4, 11.5] \\
+Vote of both judges, both orders (post hoc) & +7.5 & 51\% [40, 62] & & +8.3 & 47\% [35, 60] & \\
+Judge: Claude Opus 4.5 (released before the tasks; one order) & +3.9 & 26\% [13, 41] & +1.3 [$-$1.4, 4.0] & +4.5 & 26\% [14, 38] & +3.9 [0.8, 6.8] \\
+Oracle (hidden tests) & +14.8 & 100\% & & +17.6 & 100\% & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Heuristics and learned selectors.} The largest-patch rule recovers 11--14\% of the gap overall, but this average hides opposite effects (Table~\ref{tab:regimes}). In pairs with one success out of five, which hold 40--44\% of the gap, the larger patch is more often the correct one; in pairs with four successes, it is the odd one out and is more often wrong in Python ($-$18\%) and no help in multilingual (0\%). The medoid does the reverse: it picks the majority and fails when the majority is wrong. Each heuristic helps in one regime and hurts in the other. None of the three learned selectors beats it (paired differences between $-$1.4 and +0.3 points, all CIs including zero), including the conditional logit that only sees within-group contrasts; the intervals are too wide to call them equal. Overall, the medoid helps in Python (+1.9) but not in multilingual (+0.5).
+
+\begin{table}[t]
+\centering
+\caption{Recovered share of the gap by the number of successes among the five runs (share of each regime's own oracle gain). The first row gives each regime's share of the total gap. Heuristics: all flaky pairs; judges: judged groups (both orders averaged). Python / multilingual.}
+\label{tab:regimes}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & 1 of 5 & 2 of 5 & 3 of 5 & 4 of 5 \\
+\midrule
+Share of the total gap & 44 / 40\% & 25 / 31\% & 19 / 19\% & 13 / 11\% \\
+Largest patch & +25 / +15\% & +16 / +17\% & +8 / $-$1\% & $-$18 / 0\% \\
+Medoid & $-$9 / $-$15\% & +1 / $-$11\% & +36 / +22\% & +78 / +73\% \\
+Judge: Sonnet 5.5 & 26 / 24\% & 53 / 45\% & 66 / 51\% & 92 / 55\% \\
+Judge: GPT-6.2 & 30 / 36\% & 58 / 51\% & 50 / 55\% & 52 / 79\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{LLM judges.} Reading the issue and the patches is worth far more than any run-level signal. Claude Sonnet~5.5 recovers 49\% of the gap in Python and 39\% in multilingual, and GPT-6.2 44\% and 49\%; both beat the largest-patch rule on the same groups by 4 to 8 points, with intervals that exclude zero. The intervals in Table~\ref{tab:select} resample tasks, which is the relevant uncertainty for new tasks; treating the 48 configurations and their flaky pairs as a fixed panel instead (stratified sampling variance), the shares are 41--57\% and 31--47\% for Sonnet and 35--54\% and 41--56\% for GPT. Under the rule we set before running them, this is a partial result: every judge recovers far more than the heuristics, but no interval lies entirely above one half. A majority vote over both judges and both orderings (post hoc) recovers 51\% and 47\%, about the same as the better single judge (49\% each).
+
+The share of the gap depends on how many runs succeed, so it does not transfer between agents (Table~\ref{tab:regimes}: judges recover a quarter to a third in one-of-five pairs and more in the others). A transferable summary is one odds parameter $w$: a correct candidate is $w$ times as likely to be picked as a wrong one. Fitted to all picks, $w = 3.3$ [2.4, 4.7] for Sonnet~5.5 and 3.0 [2.0, 4.2] for GPT-6.2 in Python, and 2.7 [2.0, 3.9] and 3.4 [2.4, 5.4] in multilingual. Under this model, most of the judged gain arrives with the second and third run: with the fitted $w$, judging two, three and five runs adds about 4, 5 and 6 to 7 points to pass@1 in Python (the observed gain with five runs is 6.5 to 7.2). Whether this is worth paying for depends on the alternatives. In Python, where costs are reported for 20 configurations, five runs plus a judge are matched or beaten by a single run of another configuration at no higher cost for 16 of them; selection pays mainly for agents on the cost frontier.
+
+Recovery depends on the agent. Splitting configurations into thirds by pass@1, judges recover 47--60\% of the gap for the weakest third, 28--38\% for the middle third and 36--51\% for the strongest, where the largest-patch rule recovers nothing (2--3\%); all intervals overlap, so there is no clear trend with strength. For a single strong agent on SWE-rebench, AI21 report a judge recovering about 16\% of the gap between pass@1 and pass@5 (53.8\% to 55.4\% against an oracle of 63.8\%)~\cite{ai21scale}; their agent, judge prompt and task window differ from ours, so the two numbers bracket what an off-the-shelf judge achieves rather than contradict each other.
+
+Judges change their pick when the candidate order is reversed: Sonnet~5.5 kept the same candidate in only 52\% (Python) and 55\% (multilingual) of groups with more than one candidate, GPT-6.2 in 75\% and 69\%. We did not repeat identical orders, so this disagreement mixes position effects with sampling randomness. Averaging the two orders gives the expected value of a single call with a random order; it does not make the judge better. Agreement is informative, though: where the two orders agree, the judges recover 49--60\% of the gap, and where they disagree 20--36\%. Falling back to the largest patch on disagreement did worse than the judge alone (36--42\%), so agreement is a confidence signal, not a policy. Recovery varies across agent families (Sonnet~5.5 recovers 38\% and 25\% on Claude-family agents against 50\% and 43\% on others; Opus~4.5 recovers only 2\% [$-$21, 25] and 6\% [$-$16, 25] on Claude-family agents against 31\% and 31\% on others); because all candidates in a group come from one agent, these splits do not test self-preference. The GPT judge ran as a Codex agent in an empty read-only directory; the logs of all 960 judging sessions show no tool calls (\texttt{release/judge/gpt\_tool\_audit.json}).
+
+\paragraph{Contamination.} The tasks were created between March and June 2026, and both judges are 2026 models, so a judge could recognise the upstream fix or the code after it. Three checks bear on this, and none is decisive. First, a judge that remembers fixes should do better on older tasks. Recovery falls from older to newer task months in three of four series (GPT-6.2: 54\%, 38\%, 28\% in Python and 53\%, 42\% in multilingual; Sonnet~5.5: 45\%, 30\% in multilingual) and is flat for Sonnet~5.5 in Python (44\%, 50\%, 47\%); the direction points toward exposure, but all intervals overlap. Second, we showed each judge only the repository name and the issue, on 59 judged tasks whose issue does not name the files the successful patches edit, and asked which files the fix changed. Sonnet~5.5 named a correct file for 66\% of tasks and GPT-6.2 for 63\%, against 36\% for Claude Opus~4.5, which was released in November 2025; on 60 SWE-bench Verified tasks~\cite{jimenez2023swebench,openai2024verified} from 2013--2023 the three are close (92\%, 85\%, 83\%). The 2026 judges therefore know these repositories better. But naming the file to fix needs only the pre-fix layout, part of the gap comes from repositories created after Opus~4.5's training, the difference in differences is clear on the probability scale (22 and 25 points) but not for Sonnet on the log-odds scale (0.5 [$-$0.6, 1.5]), and tasks where a judge knew the file are not consistently the tasks where it selected better (the direction flips between datasets). Third, Opus~4.5, which cannot have seen any of these fixes, recovers 26\% [13, 41] of the gap in Python (one order; $w = 1.7$ [1.2, 2.4]), not clearly more than the largest-patch rule (+1.3 points [$-$1.4, 4.0]); scored on the same 240 groups with the same single order and the same denominator, Opus~4.5 recovers 26\%, Sonnet~5.5 43\% and GPT-6.2 41\%. In multilingual, Opus~4.5 also recovers 26\% [14, 38] ($w = 1.9$), against 37\% and 50\% for the 2026 judges on the same groups and order, and here it does beat the largest-patch rule (+3.9 points [0.8, 6.8]), which is weak in that set. The reading rule we set when adding this control (contamination does not explain the gain if the control's share lies within the newer judge's interval; the result is flagged if the control's share is near zero) gives no verdict: Opus~4.5's 26\% lies just below all four intervals (lower bounds 26 to 37\%) but is far from zero. Opus~4.5 is also an older and likely weaker model, so, as long as the newer judges are at least as capable, the gap between it and the 2026 judges is an upper bound on what exposure could add, not an estimate of it.
+
+\section{Diversity across agents}
+\label{sec:diversity}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_diversity.pdf}
+\caption{Coverage (pass@5 against the hidden tests) of five runs of one configuration (``same'') and of one run from each of five configurations (``mixed''), observed (solid) and as reproduced by an additive model of configuration strength and task difficulty with independent runs (hatched). Mixed coverage matches the model; repeating one configuration covers 6 to 8 points less than the model predicts. The vertical axis starts at 50\%.}
+\label{fig:diversity}
+\end{figure}
+
+Instead of five runs of one agent, a harness could run five different agents once each. With the hidden tests, the second option covers 11 to 17 points more tasks at the same pass@1 (Table~\ref{tab:diversity}). For each task we compare the share of pairs with at least one success among five runs of one configuration with the exact expected coverage of one run from each of five configurations, averaged over all five-configuration subsets.
+
+Part of this gain is guaranteed: if configurations differ in success probability on a task, mixing them raises coverage even when every run is an independent draw. We therefore fit an additive model, $\operatorname{logit} p_{ct} = a_t + b_c$ (task difficulty plus configuration strength), simulate five independent runs per pair from it, and compute both coverage levels (Figure~\ref{fig:diversity}). The model reproduces mixed coverage almost exactly (72.3 vs 72.6 observed in Python, 78.1 vs 78.7 multilingual, 93.3 vs 93.4 Terminal-Bench). What it gets wrong is the single agent: five runs of one configuration cover 6 to 8 points less than predicted (61.3 vs 68.0, 67.3 vs 73.2, 78.8 vs 87.2). The reason is that an agent's runs on a task are more all-or-nothing than its strength and the task's difficulty suggest: 64--72\% of pairs have zero or five successes, against 51--56\% under the model. Repeating an agent therefore buys less coverage than its pass@1 promises, while mixing agents buys what the additive model predicts. None of 200 simulations reached the observed gain, and refitting the model on task bootstraps keeps the excess gain above 4.5 points (Table~\ref{tab:diversity}). Five runs per pair cannot tell whether the all-or-nothing pattern comes from task-specific success probabilities or from dependence between an agent's runs; either way, the next run of the same agent is worth less than its marginal success rate suggests. With one run per model, \citet{shi2026hardissue} found the gap between the best model and an any-model oracle no larger than random variation; with five runs per pair the shortfall is clear.
+
+\begin{table}[t]
+\centering
+\caption{Coverage of five runs of one configuration and of one run from each of five configurations, observed and under the additive model with independent runs (200 simulations). Excess: observed gain minus the gain under the additive model, which equals the same-configuration shortfall (additive minus observed, second minus first column) plus the small mixed-coverage difference; 95\% CI from refitting the model on task bootstraps. Configurations covering at least 90\% of tasks; tasks weighted equally.}
+\label{tab:diversity}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Five runs of one config} & \multicolumn{2}{c}{One run each of five configs} & Gain & Excess \\
+ & observed & additive & observed & additive & observed & \\
+\midrule
+Python (32 configs) & 61.3 & 68.0 & 72.6 & 72.3 & 11.4 [9.4, 13.3] & 7.1 [5.6, 8.5] \\
+Multilingual (16) & 67.3 & 73.2 & 78.7 & 78.1 & 11.4 [9.4, 13.6] & 6.5 [4.8, 8.2] \\
+Multilingual, non-Python (16) & 68.0 & 73.5 & 79.1 & 78.6 & 11.1 [8.6, 13.5] & 6.1 [4.5, 7.7] \\
+Terminal-Bench 2 (59) & 78.8 & 87.2 & 93.4 & 93.3 & 14.6 [12.4, 16.7] & 8.5 [6.8, 9.5] \\
+Terminal-Bench 2, single job (37) & 76.3 & 84.0 & 92.9 & 92.7 & 16.6 [14.2, 18.8] & 8.0 [6.5, 8.9] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Against the best agent.} The comparison above mixes agents of all strengths. A deployment would instead compare the best agent with a mix of the best few. Choosing both on half of the tasks and scoring on the other half (200 random splits), five runs of the best configuration cover 70.2\% of tasks in Python and one run each of the top five 78.4\% (+8.2, 2.5--97.5\% range [4.2, 12.8]); in multilingual 76.5\% vs 83.4\% (+6.9 [1.6, 14.1]). On Terminal-Bench the best configuration already covers 99\% and there is no room left. This is coverage, not success: realising it needs a selector, and mixing agents changes the model, which lies outside the fixed-model question of the rest of the paper.
+
+\section{Practical recommendations}
+\label{sec:recs}
+
+\begin{enumerate}
+\item \textbf{Run each harness variant 12 to 15 times per task before trusting a 3-point difference.} The single-run score of one configuration varies by 2.6--2.9 points from run to run; five runs per variant resolve about 5 points (Section~\ref{sec:size}).
+\item \textbf{Do not add schedule-based restarts or cutoffs.} No cutoff or Luby unit we tried beat letting runs finish at equal budget, on all three datasets; a run that is still going beats a fresh one started in its place (Section~\ref{sec:restarts}). Retry only failures the harness can see: on Terminal-Bench, one retry after a timeout added 1.1 points at 1.3 times the spend, and on SWE-rebench a crash retry added 0.2--0.3 points. Do not discard the patch of a crashed run; some are correct.
+\item \textbf{Before selecting among runs, check whether a stronger agent is cheaper.} For 16 of 20 Python configurations with reported costs, one run of another configuration matched five runs plus a judge at no higher cost.
+\item \textbf{If you do select without executing tests, evaluate an LLM judge on your own agent against the largest-patch rule.} The 2026 judges picked a correct candidate about three times as often as a wrong one, which, under our one-parameter odds model, puts most of the gain at two or three runs (a model prediction; we judged only groups of five); patch-size heuristics help only in some regimes, and learned run-level selectors did not beat them. Judges' picks change with candidate order, their advantage over an older judge may partly reflect exposure to the tasks (Section~\ref{sec:select}), and another study found much less recovery for a strong agent~\cite{ai21scale}.
+\item \textbf{If you can run several attempts and select well, spread them across agents.} One run each of the top five configurations covered 7--8 points more tasks than five runs of the best one, because a single agent's runs are more all-or-nothing than its strength suggests.
+\end{enumerate}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Variance and reliability of agents.} \citet{bjarnason2026randomness} show that single-run evaluations of SWE agents are noisy and recommend multiple runs; \citet{arino2026identical} find run-to-run variance larger than gaps between agents on a data-science task. Reliability-focused benchmarks and frameworks measure consistency with pass\textasciicircum{}k and related metrics~\cite{yao2024taubench,khanal2026reliability,gonzalezpumariega2026reliability,gupta2026reliabilitybench}. We take the variance as given and ask what a harness can do with it.
+
+\paragraph{Failure analysis.} \citet{kim2026coherence} find that most failing trajectories edit the correct functions yet produce wrong patches; \citet{wang2025solved} show that test-passing patches can still be wrong; \citet{mehtiyev2026beyond} and \citet{badertdinov2026interpreting} relate behaviour to success across agents; \citet{shi2026hardissue} show that failure predictors mostly learn difficulty and ability. Our comparisons are within pairs, against a success-versus-success baseline.
+
+\paragraph{Restarts and stopping.} Restart schedules come from randomized search~\cite{luby1993optimal,gomes1998boosting}. For agents, monitored restarts~\cite{wang2026failfast} and test-triggered early stopping~\cite{yang2026anytime} use trajectory information; we show that blind schedules do not help.
+
+\paragraph{Sampling and selection.} Repeated sampling raises coverage~\cite{brown2024monkeys,chen2021codex}, and selection uses consensus~\cite{wang2022selfconsistency,li2022alphacode,yang2026patchfusion}, generated tests~\cite{chen2022codet,xia2024agentless,ehrlich2025codemonkeys}, trained verifiers and reward models~\cite{pan2024swegym,jain2025r2egym,shum2025swerm,xu2025r4p}, or execution-free LLM critics~\cite{yadavally2025critics,zeng2026dockerless}. These methods usually train a verifier or draw many samples from varied sources. Closest to our setting, AI21 select among five runs of one agent on SWE-rebench with an LLM judge and recover about 16\% of the pass@1 to pass@5 gap~\cite{ai21scale}, and report that judges favour patches that resemble the reference fix~\cite{ai21gold}. We measure what an off-the-shelf judge, with no training and no execution, recovers from five runs of each of 48 agent configurations, against heuristics and learned selectors on the same groups, and how this depends on agent strength and candidate order.
+
+\paragraph{Harness optimization and ensembles.} Recent work optimizes the harness around a fixed model by searching over harness code~\cite{lee2026metaharness} or by offline reinforcement learning over harness decisions~\cite{yi2026harnessmdp}. DEI~\cite{zhang2024dei} ensembles diverse agents. Our results bound the restart and selection part of that design space, and show why ensembles add coverage: a single agent's repeated runs are more all-or-nothing than its strength suggests.
+
+\section{Limitations}
+\label{sec:limits}
+
+The data are observational. Restart policies are evaluated by replaying five observed runs per pair, which treats runs as independent draws and cannot represent a restart that changes the agent's state or a patch salvaged from an aborted run. Five runs give a coarse estimate of each pair's distribution, and the restart evaluation reuses the same five runs as candidate draws. Tool calls are a cost proxy that ignores context length. Edit-region comparisons ignore the content of a change, and our process features rely on recognising edit and test commands, which fails for several scaffolds; we restrict the process analysis accordingly. Both SWE-rebench sets are dominated by one scaffold (28 of 32 configurations in Python, 13 of 16 in multilingual). The LLM judges are 2026 models, newer than every agent in the data, judging tasks from March to June 2026; our contamination checks are indirect (Section~\ref{sec:select}), and Opus~4.5 provides a contamination-free reference only by release date and is a different model. Judges saw the shortest issue prompt across scaffolds and deduplicated patches truncated at 12,000 characters, and were run on 240 flaky groups per dataset; we did not repeat identical orderings. Crash labels come from the leaderboard's exit statuses, some of which look wrong. Leaderboard submissions may have been curated by their authors. Our numbers describe agents from early to mid 2026.
+
+\section{Conclusion}
+
+A third of agent--task pairs are flaky, and the 13 to 18 point gap between pass@1 and pass@5 is headroom that a single run leaves behind. Schedule-based restarts cannot collect it: a run that is still going is a better bet than a fresh one in the remaining budget, even where slow runs fail more often. Failed runs more often miss or add edit regions than successful siblings, and they test almost as often. Run-level selectors recover a sixth of the gap at most; a newer judge that reads the patches recovers up to half, and an older judge that cannot have seen the tasks a quarter, a gap that may come from exposure or from strength. This points to selection rather than restarting as the place where a harness can gain, and to evaluating judges on tasks newer than the judge. And an agent's runs on a task are more all-or-nothing than its strength predicts, so its fifth run is worth less than a first run of a comparable agent. The code, analysis plans, derived tables, judge inputs and picks are released at \url{https://github.com/milad9005/coding-agent-variance}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Analysis record}
+\label{app:record}
+All plans and results are in the repository. C1--C7 label the paper's claims: C1 size of the variance, C2 restarts, C3 run length, C4 where failed runs edit, C5 process, C6 selection without tests, C7 diversity. ``Before data'' means the plan was written before the analysis it describes was run, according to the author's working history; the public repository is a single snapshot, so this ordering cannot be verified independently.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{p{3.3cm}p{2.1cm}p{3.6cm}p{5.4cm}}
+\toprule
+Analysis & Plan & Written before data? & Outcome and changes \\
+\midrule
+Restart kill test (C2) & 01 (2026-12-14) & Yes (written one minute before the first run); first committed together with results & Original grid stopped at one median and produced $-$14 points; a later check found the artifact. v2 (post hoc): grids include ``never restart'', budget-capped baselines, crash fallback. \\
+Failure regions, omission, consensus (C4, medoid) & 02 (2026-12-14) & Yes; committed with results & Omission rule killed (19.1\% $<$ 20\%). Medoid did not replicate. Region analysis replaced by v2 with a success-versus-success baseline (post hoc). \\
+Python C1, C3, C5 & none & No (exploratory) & Later reanalysed: C3 on flaky pairs, C5 restricted to valid measurements (post hoc). \\
+Multilingual replication (C1--C6) & 03 & Yes, committed before its results & All six conditions met as written; C3--C5 then reanalysed with v2 methods. The set contains 20 Python tasks; non-Python results reported separately. \\
+Learned and LLM-judge selectors & 04 & Yes, committed before any run & Deviations: numpy models; Opus~4.5 judge added after an interim look at 84 groups; reversed ordering, reweighting, unified comparator and conditional logit added later. \\
+Terminal-Bench 2 (C1, C2, C3, C7) & 05 & Yes, committed before fetching labels & C1 met. C2 met: Luby with a one-median unit loses 10.7 points [8.8, 12.3] to retry-on-crash at twice the budget, and no cross-fitted schedule helps (Table~\ref{tab:restarts}). C3 not met as written (longer trials succeed 11.5 points less), but the difference vanishes without timed-out trials ($-$0.4), as the plan anticipated. The registered C7 condition cannot fail under heterogeneity, so C7 is reported against an additive null (post hoc). Cleaning deviations logged before any C2/C3 result. \\
+Diversity null, test-noise control & none & No (added later) & Reported as post hoc. \\
+Regimes, judge odds, cost view, power, deployment diversity, timeout retry, memorisation probe, Opus~4.5 on all groups & none & No (added later) & Reported as post hoc. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\texttt{run\_all.sh} reproduces every number in the paper from the public data and the released judge picks and probe answers, except the v1 results of the first two plans, which have their own scripts. The author used LLM assistants (Claude and GPT models) for analysis code, drafting and critical reading of drafts, and takes full responsibility for the content.
+
+\section{The variance-audit tool}
+\label{app:tool}
+\texttt{variance\_audit.py} takes a CSV with one row per run (configuration, task, success, and optionally a cost and a crash column) and reports flakiness, pass@k, restart curves, run length on flaky pairs, and the diversity gain with its additive null.
+
+\end{document}

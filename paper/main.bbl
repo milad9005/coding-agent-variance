@@ -1,0 +1,309 @@
+\begin{thebibliography}{41}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ariño de~la Rubia and Pafka(2026)]{arino2026identical}
+Eduardo Ariño de~la Rubia and Szilard Pafka.
+\newblock {Identical Runs, Different Results: Benchmarking AI Coding Agents on
+  Open-Weight Models}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2609.33812}.
+
+\bibitem[Avraham and Lepkifker(2026)]{ai21gold}
+Oded Avraham and Eli Lepkifker.
+\newblock All that glitters: When ``gold-like'' answers mask functional
+  failures on coding agent benchmarks.
+\newblock AI21 Labs blog, April 2026.
+\newblock URL \url{https://www.ai21.com/blog/gold-like-answers-benchmarks/}.
+\newblock 14 April 2026.
+
+\bibitem[Badertdinov and Golubev(2026)]{badertdinov2026interpreting}
+Ibragim Badertdinov and Alexander Golubev.
+\newblock {Interpreting Coding Agents Through Their Behavioral Trajectories},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2611.17440}.
+
+\bibitem[Badertdinov et~al.(2025)Badertdinov, Golubev, Nekrashevich, Shevtsov,
+  Karasik, Andriushchenko, Trofimova, Litvintseva, and
+  Yangel]{badertdinov2025swerebench}
+Ibragim Badertdinov, Alexander Golubev, Maksim Nekrashevich, Anton Shevtsov,
+  Simon Karasik, Andrei Andriushchenko, Maria Trofimova, Daria Litvintseva, and
+  Boris Yangel.
+\newblock {SWE-rebench: An Automated Pipeline for Task Collection and
+  Decontaminated Evaluation of Software Engineering Agents}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.20411}.
+
+\bibitem[Bjarnason et~al.(2026)Bjarnason, Silva, and
+  Monperrus]{bjarnason2026randomness}
+Bjarni~Haukur Bjarnason, André Silva, and Martin Monperrus.
+\newblock {On Randomness in Agentic Evals}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.07150}.
+
+\bibitem[Brown et~al.(2024)Brown, Juravsky, Ehrlich, Clark, Le, Ré, and
+  Mirhoseini]{brown2024monkeys}
+Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc~V. Le,
+  Christopher Ré, and Azalia Mirhoseini.
+\newblock {Large Language Monkeys: Scaling Inference Compute with Repeated
+  Sampling}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2407.21787}.
+
+\bibitem[Chen et~al.(2022)Chen, Zhang, Nguyen, Zan, Lin, Lou, and
+  Chen]{chen2022codet}
+Bei Chen, Fengji Zhang, Anh Nguyen, Daoguang Zan, Zeqi Lin, Jian-Guang Lou, and
+  Weizhu Chen.
+\newblock {CodeT: Code Generation with Generated Tests}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2207.10397}.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, Yuan, Ponde~de Oliveira~Pinto,
+  Kaplan, Edwards, Burda, Joseph, Brockman, et~al.]{chen2021codex}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde~de
+  Oliveira~Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph,
+  Greg Brockman, et~al.
+\newblock {Evaluating Large Language Models Trained on Code}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.03374}.
+
+\bibitem[Chernozhukov et~al.(2018)Chernozhukov, Chetverikov, Demirer, Duflo,
+  Hansen, Newey, and Robins]{chernozhukov2018dml}
+Victor Chernozhukov, Denis Chetverikov, Mert Demirer, Esther Duflo, Christian
+  Hansen, Whitney Newey, and James Robins.
+\newblock Double/debiased machine learning for treatment and structural
+  parameters.
+\newblock \emph{The Econometrics Journal}, 21\penalty0 (1):\penalty0 C1--C68,
+  2018.
+\newblock \doi{10.1111/ectj.12097}.
+\newblock URL \url{https://doi.org/10.1111/ectj.12097}.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
+Bradley Efron and Robert~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+\newblock \doi{10.1201/9780429246593}.
+\newblock URL \url{https://doi.org/10.1201/9780429246593}.
+
+\bibitem[Ehrlich et~al.(2025)Ehrlich, Brown, Juravsky, Clark, Ré, and
+  Mirhoseini]{ehrlich2025codemonkeys}
+Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher Ré,
+  and Azalia Mirhoseini.
+\newblock {CodeMonkeys: Scaling Test-Time Compute for Software Engineering},
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2501.14723}.
+
+\bibitem[Gomes et~al.(1998)Gomes, Selman, and Kautz]{gomes1998boosting}
+Carla~P. Gomes, Bart Selman, and Henry Kautz.
+\newblock Boosting combinatorial search through randomization.
+\newblock In \emph{Proceedings of the Fifteenth National Conference on
+  Artificial Intelligence (AAAI-98)}, 1998.
+\newblock URL
+  \url{https://aaai.org/papers/00431-AAAI98-061-boosting-combinatorial-search-through-randomization/}.
+
+\bibitem[Gonzalez-Pumariega et~al.(2026)Gonzalez-Pumariega, Agashe, Yang, Li,
+  and Wang]{gonzalezpumariega2026reliability}
+Gonzalo Gonzalez-Pumariega, Saaket Agashe, Jiachen Yang, Ang Li, and Xin~Eric
+  Wang.
+\newblock {On the Reliability of Computer Use Agents}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.17849}.
+
+\bibitem[Gupta(2026)]{gupta2026reliabilitybench}
+Aayush Gupta.
+\newblock {ReliabilityBench: Evaluating LLM Agent Reliability Under
+  Production-Like Stress Conditions}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.06112}.
+
+\bibitem[Jain et~al.(2025)Jain, Singh, Shetty, Zheng, Sen, and
+  Stoica]{jain2025r2egym}
+Naman Jain, Jaskirat Singh, Manish Shetty, Liang Zheng, Koushik Sen, and Ion
+  Stoica.
+\newblock {R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling
+  Open-Weights SWE Agents}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2504.07164}.
+
+\bibitem[Jimenez et~al.(2023)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2023swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench: Can Language Models Resolve Real-World GitHub Issues?},
+  2023.
+\newblock URL \url{https://arxiv.org/abs/2310.06770}.
+
+\bibitem[Khanal et~al.(2026)Khanal, Tao, and Zhou]{khanal2026reliability}
+Aaditya Khanal, Yangyang Tao, and Junxiu Zhou.
+\newblock {Beyond pass@1: A Reliability Science Framework for Long-Horizon LLM
+  Agents}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.29231}.
+
+\bibitem[Kim et~al.(2026)Kim, Wang, Cui, Farmahinifarahani, Zhuo, Garg, Ray,
+  Mukherjee, and Kumar]{kim2026coherence}
+Myeongsoo Kim, Dingmin Wang, Siwei Cui, Farima Farmahinifarahani, Terry~Yue
+  Zhuo, Shweta Garg, Baishakhi Ray, Rajdeep Mukherjee, and Varun Kumar.
+\newblock {Coherence Collapse: Diagnosing Why Code Agents Fail After Reaching
+  the Right Code}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.24631}.
+
+\bibitem[Lee et~al.(2026)Lee, Nair, Zhang, Lee, Khattab, and
+  Finn]{lee2026metaharness}
+Yoonho Lee, Roshen Nair, Qizheng Zhang, Kangwook Lee, Omar Khattab, and Chelsea
+  Finn.
+\newblock {Meta-Harness: End-to-End Optimization of Model Harnesses}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.28052}.
+
+\bibitem[Lepkifker and Avraham(2026)]{ai21scale}
+Eli Lepkifker and Oded Avraham.
+\newblock First scale, then enrich: How the right execution strategy helped us
+  reach state-of-the-art on {SWE-rebench}.
+\newblock AI21 Labs blog, June 2026.
+\newblock URL
+  \url{https://www.ai21.com/blog/first-scale-then-enrich-how-the-right-execution-strategy-helped-us-reach-state-of-the-art-on-swe-rebench/}.
+
+\bibitem[Li et~al.(2022)Li, Choi, Chung, Kushman, Schrittwieser, Leblond,
+  Eccles, Keeling, Gimeno, Dal~Lago, et~al.]{li2022alphacode}
+Yujia Li, David Choi, Junyoung Chung, Nate Kushman, Julian Schrittwieser, Rémi
+  Leblond, Tom Eccles, James Keeling, Felix Gimeno, Agustin Dal~Lago, et~al.
+\newblock {Competition-Level Code Generation with AlphaCode}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.07814}.
+
+\bibitem[Luby et~al.(1993)Luby, Sinclair, and Zuckerman]{luby1993optimal}
+Michael Luby, Alistair Sinclair, and David Zuckerman.
+\newblock Optimal speedup of {Las Vegas} algorithms.
+\newblock \emph{Information Processing Letters}, 47\penalty0 (4):\penalty0
+  173--180, 1993.
+\newblock \doi{10.1016/0020-0190(93)90029-9}.
+\newblock URL \url{https://doi.org/10.1016/0020-0190(93)90029-9}.
+
+\bibitem[Mehtiyev and Assunção(2026)]{mehtiyev2026beyond}
+Tural Mehtiyev and Wesley Assunção.
+\newblock {Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success
+  and Failure}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2604.02547}.
+
+\bibitem[Merrill et~al.(2026)Merrill, Shaw, Carlini, Li, Raj, Bercovich, Shi,
+  Shin, Walshe, Buchanan, et~al.]{merrill2026terminalbench}
+Mike~A. Merrill, Alexander~G. Shaw, Nicholas Carlini, Boxuan Li, Harsh Raj,
+  Ivan Bercovich, Lin Shi, Jeong~Yeon Shin, Thomas Walshe, E.~Kelly Buchanan,
+  et~al.
+\newblock {Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in
+  Command Line Interfaces}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2601.11868}.
+
+\bibitem[{OpenAI}(2024)]{openai2024verified}
+{OpenAI}.
+\newblock Introducing {SWE}-bench verified.
+\newblock OpenAI blog, August 2024.
+\newblock URL \url{https://openai.com/index/introducing-swe-bench-verified/}.
+
+\bibitem[Pan et~al.(2024)Pan, Wang, Neubig, Jaitly, Ji, Suhr, and
+  Zhang]{pan2024swegym}
+Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr,
+  and Yizhe Zhang.
+\newblock {Training Software Engineering Agents and Verifiers with SWE-Gym},
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2412.21139}.
+
+\bibitem[Shi and Assunção(2026)]{shi2026hardissue}
+Xingyue Shi and Wesley K.~G. Assunção.
+\newblock {Hard Issue, Weak Model, or Bad Run? Rethinking Failure Prediction
+  for Coding Agents}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2611.08285}.
+
+\bibitem[Shum et~al.(2025)Shum, Hui, Chen, Zhang, {X. W.}, Yang, Huang, Lin,
+  and He]{shum2025swerm}
+KaShun Shum, Binyuan Hui, Jiawei Chen, Lei Zhang, {X. W.}, Jiaxi Yang, Yuzhen
+  Huang, Junyang Lin, and Junxian He.
+\newblock {SWE-RM: Execution-free Feedback For Software Engineering Agents},
+  2025.
+\newblock URL \url{https://arxiv.org/abs/2512.21919}.
+
+\bibitem[Wang et~al.(2026)Wang, Lyu, He, Yang, Zhong, Harel, and
+  Lo]{wang2026failfast}
+Chenyu Wang, Yunbo Lyu, Junda He, Zhou Yang, Chenxing Zhong, Yaniv Harel, and
+  David Lo.
+\newblock {Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for
+  SWE Agentic Tasks}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2608.03222}.
+
+\bibitem[Wang et~al.(2022)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou]{wang2022selfconsistency}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock {Self-Consistency Improves Chain of Thought Reasoning in Language
+  Models}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2203.11171}.
+
+\bibitem[Wang et~al.(2025)Wang, Pradel, and Liu]{wang2025solved}
+You Wang, Michael Pradel, and Zhongxin Liu.
+\newblock {Are "Solved Issues" in SWE-bench Really Solved Correctly? An
+  Empirical Study}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.15223}.
+
+\bibitem[Xia et~al.(2024)Xia, Deng, Dunn, and Zhang]{xia2024agentless}
+Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
+\newblock {Agentless: Demystifying LLM-based Software Engineering Agents},
+  2024.
+\newblock URL \url{https://arxiv.org/abs/2407.01489}.
+
+\bibitem[Xu et~al.(2025)Xu, Tan, Liu, Peng, Gao, and He]{xu2025r4p}
+Junjielong Xu, Boyin Tan, Xiaoyuan Liu, Chao Peng, Pengfei Gao, and Pinjia He.
+\newblock {Scalable Supervision for Software Agents via Patch Reasoning}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2510.22775}.
+
+\bibitem[Yadavally et~al.(2025)Yadavally, Nguyen, Callot, and
+  Guinet]{yadavally2025critics}
+Aashish Yadavally, Hoan Nguyen, Laurent Callot, and Gauthier Guinet.
+\newblock {Large Language Model Critics for Execution-Free Evaluation of Code
+  Changes}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2501.16655}.
+
+\bibitem[Yang et~al.(2026{\natexlab{a}})Yang, Hu, Ren, Chen, Le, Bissyandé,
+  and Tian]{yang2026patchfusion}
+Boyang Yang, Xiangliang Hu, Luyao Ren, Yanjun Chen, Bach Le, Tegawendé~F.
+  Bissyandé, and Haoye Tian.
+\newblock {A Single Patch Is Not Enough: Deterministic Fusion of Repair
+  Candidates}, 2026{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2607.01597}.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent: Agent-Computer Interfaces Enable Automated Software
+  Engineering}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2405.15793}.
+
+\bibitem[Yang et~al.(2026{\natexlab{b}})Yang, Xue, Dong, Zhang, Zheng, Wang,
+  Ruan, Niu, Song, Zhang, et~al.]{yang2026anytime}
+Zerui Yang, Quan Xue, Miaomiao Dong, Chaorui Zhang, Xuanyu Zheng, Xiyuan Wang,
+  Haolin Ruan, Xueyan Niu, Guangcheng Song, Weixi Zhang, et~al.
+\newblock {Done, But Still Working: Anytime Evaluation of When Coding Agents
+  Should Stop}, 2026{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2611.22901}.
+
+\bibitem[Yao et~al.(2024)Yao, Shinn, Razavi, and Narasimhan]{yao2024taubench}
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan.
+\newblock {$\tau$-bench: A Benchmark for Tool-Agent-User Interaction in
+  Real-World Domains}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.12045}.
+
+\bibitem[Yi and Song(2026)]{yi2026harnessmdp}
+Haiwen Yi and Xinyuan Song.
+\newblock {HarnessMDP: Learning to Control LLM Agent Harnesses with Offline
+  Reinforcement Learning}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.05458}.
+
+\bibitem[Zeng et~al.(2026)Zeng, Shi, Gu, Hu, Wang, Cui, Zhou, Qi, Wangni, Yu,
+  et~al.]{zeng2026dockerless}
+Wenhao Zeng, Yuling Shi, Xiaodong Gu, Chao Hu, Chaofan Wang, Yuhao Cui,
+  Hongting Zhou, Mengnan Qi, Jianqiao Wangni, Zhaojian Yu, et~al.
+\newblock {Dockerless: Environment-Free Program Verifier for Coding Agents},
+  2026.
+\newblock URL \url{https://arxiv.org/abs/2606.28436}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Yao, Liu, Feng, Liu, Murthy, Lan, Li, Lou,
+  Xu, et~al.]{zhang2024dei}
+Kexun Zhang, Weiran Yao, Zuxin Liu, Yihao Feng, Zhiwei Liu, Rithesh Murthy,
+  Tian Lan, Lei Li, Renze Lou, Jiacheng Xu, et~al.
+\newblock {Diversity Empowers Intelligence: Integrating Expertise of Software
+  Engineering Agents}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2408.07060}.
+
+\end{thebibliography}

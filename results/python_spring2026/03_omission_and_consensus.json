@@ -1,0 +1,55 @@
+{
+ "n_pairs": 3509,
+ "n_flaky": 1074,
+ "test1": {
+  "n_failed_runs": 2245,
+  "shares": {
+   "same regions as core, different content": [
+    969,
+    43.2
+   ],
+   "extra regions beyond any success": [
+    616,
+    27.4
+   ],
+   "omission (strict subset of core regions)": [
+    429,
+    19.1
+   ],
+   "disjoint from all successes": [
+    164,
+    7.3
+   ],
+   "within regions of successes, other combination": [
+    67,
+    3.0
+   ]
+  }
+ },
+ "test2_similarity": {
+  "success-success": 0.331,
+  "fail-fail": 0.291,
+  "success-fail": 0.203,
+  "n": [
+   2715,
+   2105,
+   4387
+  ]
+ },
+ "test2_medoid_flaky": {
+  "gain_pp": 6.29,
+  "ci95": [
+   4.12,
+   8.49
+  ],
+  "n": 1074
+ },
+ "test2_medoid_all": {
+  "gain_pp": 1.93,
+  "ci95": [
+   1.26,
+   2.59
+  ],
+  "n": 3509
+ }
+}

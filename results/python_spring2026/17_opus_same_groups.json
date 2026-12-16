@@ -1,0 +1,75 @@
+{
+ "ref": "opus45",
+ "n_groups": 240,
+ "n_tasks": 82,
+ "configs_covered": 32,
+ "judges": {
+  "opus45": {
+   "share": 0.255,
+   "ci": [
+    0.128,
+    0.387
+   ]
+  },
+  "largest_patch": {
+   "share": 0.172,
+   "ci": [
+    0.018,
+    0.312
+   ],
+   "minus_ref": -0.083,
+   "minus_ref_ci": [
+    -0.27,
+    0.088
+   ]
+  },
+  "sonnet55_order0": {
+   "share": 0.426,
+   "ci": [
+    0.299,
+    0.55
+   ],
+   "minus_ref": 0.172,
+   "minus_ref_ci": [
+    0.049,
+    0.298
+   ]
+  },
+  "sonnet55_avg_orders": {
+   "share": 0.473,
+   "ci": [
+    0.356,
+    0.584
+   ],
+   "minus_ref": 0.218,
+   "minus_ref_ci": [
+    0.106,
+    0.335
+   ]
+  },
+  "gpt62_order0": {
+   "share": 0.411,
+   "ci": [
+    0.269,
+    0.551
+   ],
+   "minus_ref": 0.156,
+   "minus_ref_ci": [
+    -0.004,
+    0.303
+   ]
+  },
+  "gpt62_avg_orders": {
+   "share": 0.429,
+   "ci": [
+    0.294,
+    0.559
+   ],
+   "minus_ref": 0.175,
+   "minus_ref_ci": [
+    0.022,
+    0.317
+   ]
+  }
+ }
+}

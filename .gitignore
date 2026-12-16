@@ -1,0 +1,6 @@
+data/
+__pycache__/
+*.aux
+*.log
+*.out
+*.blg

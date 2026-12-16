@@ -1,0 +1,144 @@
+{
+ "n_flaky_pairs": 1074,
+ "taxonomy": {
+  "right files, wrong change": [
+   1840,
+   71.0
+  ],
+  "crash / context exhausted": [
+   323,
+   12.5
+  ],
+  "right files + extra files": [
+   276,
+   10.6
+  ],
+  "wrong location (no file in common with any success)": [
+   129,
+   5.0
+  ],
+  "no source change (empty or tests/docs only)": [
+   25,
+   1.0
+  ]
+ },
+ "taxonomy_by_scaffold": {
+  "junie": {
+   "right files, wrong change": 69,
+   "right files + extra files": 6,
+   "wrong location (no file in common with any success)": 4
+  },
+  "claude-code": {
+   "right files, wrong change": 56,
+   "no source change (empty or tests/docs only)": 7,
+   "right files + extra files": 6,
+   "crash / context exhausted": 2,
+   "wrong location (no file in common with any success)": 1
+  },
+  "swelike-py": {
+   "right files, wrong change": 1604,
+   "right files + extra files": 254,
+   "crash / context exhausted": 321,
+   "wrong location (no file in common with any success)": 122,
+   "no source change (empty or tests/docs only)": 14
+  },
+  "cursor": {
+   "right files, wrong change": 54,
+   "right files + extra files": 5,
+   "wrong location (no file in common with any success)": 1,
+   "no source change (empty or tests/docs only)": 4
+  },
+  "codex": {
+   "right files, wrong change": 57,
+   "wrong location (no file in common with any success)": 1,
+   "right files + extra files": 5
+  }
+ },
+ "success_location_noise": {
+  "shares a file": 2491,
+  "disjoint from other successes": 4
+ },
+ "paired_diffs": {
+  "src_lines": {
+   "success_mean": 355.961,
+   "fail_minus_success": -164.118,
+   "ci95": [
+    -406.426,
+    12.013
+   ],
+   "n_pairs": 962
+  },
+  "n_src_files": {
+   "success_mean": 1.806,
+   "fail_minus_success": -0.082,
+   "ci95": [
+    -0.311,
+    0.084
+   ],
+   "n_pairs": 962
+  },
+  "src_hunks": {
+   "success_mean": 3.883,
+   "fail_minus_success": -0.234,
+   "ci95": [
+    -0.495,
+    -0.037
+   ],
+   "n_pairs": 962
+  },
+  "n_test_files": {
+   "success_mean": 0.38,
+   "fail_minus_success": 0.057,
+   "ci95": [
+    -0.024,
+    0.16
+   ],
+   "n_pairs": 962
+  },
+  "n_doc_files": {
+   "success_mean": 0.139,
+   "fail_minus_success": 0.003,
+   "ci95": [
+    -0.011,
+    0.02
+   ],
+   "n_pairs": 962
+  },
+  "n_calls": {
+   "success_mean": 57.912,
+   "fail_minus_success": -1.54,
+   "ci95": [
+    -2.697,
+    -0.341
+   ],
+   "n_pairs": 930
+  },
+  "n_test_runs": {
+   "success_mean": 9.183,
+   "fail_minus_success": -0.242,
+   "ci95": [
+    -0.548,
+    0.068
+   ],
+   "n_pairs": 930
+  },
+  "tested_after_last_edit": {
+   "success_mean": 0.691,
+   "fail_minus_success": -0.023,
+   "ci95": [
+    -0.049,
+    0.002
+   ],
+   "n_pairs": 930
+  },
+  "made_repro_script": {
+   "success_mean": 0.303,
+   "fail_minus_success": -0.001,
+   "ci95": [
+    -0.022,
+    0.017
+   ],
+   "n_pairs": 930
+  }
+ }
+}

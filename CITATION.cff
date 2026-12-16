@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint."
+title: "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?"
+authors:
+  - family-names: Shabani
+    given-names: Milad
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0002-0721-5103"
+type: software
+license: MIT
+repository-code: "https://github.com/milad9005/coding-agent-variance"
+doi: 10.5281/zenodo.25291537
+date-released: 2026-12-16
+preferred-citation:
+  type: article
+  title: "Same Agent, Same Task, Different Outcome: What Can a Harness Recover from Coding-Agent Run-to-Run Variance?"
+  authors:
+    - family-names: Shabani
+      given-names: Milad
+      affiliation: Independent Researcher
+      orcid: "https://orcid.org/0009-0002-0721-5103"
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25291537
+  url: "https://doi.org/10.5281/zenodo.25291537"

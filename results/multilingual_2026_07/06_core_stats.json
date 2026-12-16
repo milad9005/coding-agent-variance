@@ -1,0 +1,95 @@
+{
+ "C1": {
+  "pass_at_k": {
+   "1": 49.64,
+   "2": 58.49,
+   "3": 62.87,
+   "4": 65.53,
+   "5": 67.29
+  },
+  "n_pairs": 1776,
+  "n_configs": 16,
+  "n_tasks": 111,
+  "pass1": 49.64,
+  "pass5": 67.29,
+  "gap_pp": 17.65,
+  "flaky_share": 35.64,
+  "gap_ci": [
+   15.61,
+   19.76
+  ],
+  "flaky_ci": [
+   31.7,
+   39.58
+  ]
+ },
+ "C3": {
+  "longer_pp": 49.54,
+  "shorter_pp": 48.77,
+  "diff_pp": 0.77,
+  "n_pairs": 1751,
+  "diff_ci": [
+   -0.95,
+   2.54
+  ],
+  "length_col": "tool_calls",
+  "excluded_by": null,
+  "flaky_pairs": {
+   "longer_pp": 50.72,
+   "shorter_pp": 48.56,
+   "diff_pp": 2.16,
+   "n_pairs": 626,
+   "diff_ci": [
+    -2.67,
+    7.11
+   ]
+  },
+  "hazard_flaky": {
+   "0.5x": {
+    "still_running_minus_pair_mean_pp": 0.03,
+    "n_pairs": 625,
+    "ci": [
+     -0.79,
+     0.84
+    ]
+   },
+   "1.0x": {
+    "still_running_minus_pair_mean_pp": 1.98,
+    "n_pairs": 490,
+    "ci": [
+     -0.04,
+     4.08
+    ]
+   },
+   "1.5x": {
+    "still_running_minus_pair_mean_pp": -1.85,
+    "n_pairs": 260,
+    "ci": [
+     -5.45,
+     1.72
+    ]
+   },
+   "2.0x": {
+    "still_running_minus_pair_mean_pp": -7.28,
+    "n_pairs": 106,
+    "ci": [
+     -16.24,
+     1.59
+    ]
+   }
+  }
+ },
+ "C7": {
+  "n_configs": 16,
+  "same_config_pass1": 49.7,
+  "mixed_pass1": 49.43,
+  "same_config_passk": 67.26,
+  "mixed_passk": 78.55,
+  "gain_pp": 11.28,
+  "gain_ci": [
+   8.8,
+   14.35
+  ],
+  "ci_note": "500 bootstrap resamples x 2,000 draws"
+ }
+}

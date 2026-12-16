@@ -1,0 +1,18 @@
+{
+ "n_tasks": 60,
+ "probe_old_tasks.sonnet55.jsonl": {
+  "n": 60,
+  "any_hit_pct": 91.7,
+  "top1_hit_pct": 73.3
+ },
+ "probe_old_tasks.gpt62.jsonl": {
+  "n": 60,
+  "any_hit_pct": 85.0,
+  "top1_hit_pct": 80.0
+ },
+ "probe_old_tasks.opus45.jsonl": {
+  "n": 60,
+  "any_hit_pct": 83.3,
+  "top1_hit_pct": 68.3
+ }
+}

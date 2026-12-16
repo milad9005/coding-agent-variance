@@ -1,0 +1,150 @@
+{
+ "n_flaky_pairs": 1074,
+ "n_valid_pairs": 665,
+ "valid_pairs_by_scaffold": {
+  "claude-code": 30,
+  "swelike-py": 598,
+  "cursor": 32,
+  "codex": 5
+ },
+ "variants": {
+  "exclude_crash": {
+   "tested_after_last_edit": {
+    "diff": -1.83,
+    "ci95": [
+     -4.55,
+     0.94
+    ],
+    "ci90": [
+     -4.13,
+     0.42
+    ],
+    "n_pairs": 586,
+    "n_tasks": 91,
+    "equivalent_within_5pp": true
+   },
+   "n_test_runs": {
+    "diff": -0.25,
+    "ci95": [
+     -0.68,
+     0.17
+    ],
+    "ci90": [
+     -0.6,
+     0.1
+    ],
+    "n_pairs": 586,
+    "n_tasks": 91
+   },
+   "made_repro_script": {
+    "diff": -1.21,
+    "ci95": [
+     -3.58,
+     1.0
+    ],
+    "ci90": [
+     -3.19,
+     0.68
+    ],
+    "n_pairs": 586,
+    "n_tasks": 91,
+    "equivalent_within_5pp": true
+   },
+   "n_calls": {
+    "diff": -1.06,
+    "ci95": [
+     -3.0,
+     0.98
+    ],
+    "ci90": [
+     -2.68,
+     0.65
+    ],
+    "n_pairs": 586,
+    "n_tasks": 91
+   },
+   "n_edit_calls": {
+    "diff": 0.1,
+    "ci95": [
+     -0.45,
+     0.64
+    ],
+    "ci90": [
+     -0.36,
+     0.55
+    ],
+    "n_pairs": 586,
+    "n_tasks": 91
+   }
+  },
+  "include_crash": {
+   "tested_after_last_edit": {
+    "diff": -5.99,
+    "ci95": [
+     -8.87,
+     -3.05
+    ],
+    "ci90": [
+     -8.37,
+     -3.54
+    ],
+    "n_pairs": 665,
+    "n_tasks": 94,
+    "equivalent_within_5pp": false
+   },
+   "n_test_runs": {
+    "diff": -0.66,
+    "ci95": [
+     -1.16,
+     -0.21
+    ],
+    "ci90": [
+     -1.1,
+     -0.27
+    ],
+    "n_pairs": 665,
+    "n_tasks": 94
+   },
+   "made_repro_script": {
+    "diff": -1.02,
+    "ci95": [
+     -3.19,
+     1.14
+    ],
+    "ci90": [
+     -2.88,
+     0.89
+    ],
+    "n_pairs": 665,
+    "n_tasks": 94,
+    "equivalent_within_5pp": true
+   },
+   "n_calls": {
+    "diff": -1.26,
+    "ci95": [
+     -3.26,
+     0.77
+    ],
+    "ci90": [
+     -2.95,
+     0.46
+    ],
+    "n_pairs": 665,
+    "n_tasks": 94
+   },
+   "n_edit_calls": {
+    "diff": 0.15,
+    "ci95": [
+     -0.57,
+     1.02
+    ],
+    "ci90": [
+     -0.46,
+     0.86
+    ],
+    "n_pairs": 665,
+    "n_tasks": 94
+   }
+  }
+ }
+}

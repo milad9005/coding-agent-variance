@@ -1,0 +1,50 @@
+{
+ "python_spring2026": {
+  "configs_with_cost": 20,
+  "five_runs_plus_judge_beaten_by_one_run_of_another_config_at_no_higher_cost": 16
+ },
+ "multilingual_2026_07": {
+  "configs_with_cost": 1,
+  "five_runs_plus_judge_beaten_by_one_run_of_another_config_at_no_higher_cost": 0
+ },
+ "sonnet55_python_spring2026_probe_hit_vs_miss": {
+  "hit": {
+   "groups": 45,
+   "share": 0.79
+  },
+  "miss": {
+   "groups": 24,
+   "share": 0.33
+  }
+ },
+ "sonnet55_multilingual_2026_07_probe_hit_vs_miss": {
+  "hit": {
+   "groups": 62,
+   "share": 0.23
+  },
+  "miss": {
+   "groups": 37,
+   "share": 0.78
+  }
+ },
+ "gpt62_python_spring2026_probe_hit_vs_miss": {
+  "hit": {
+   "groups": 54,
+   "share": 0.5
+  },
+  "miss": {
+   "groups": 15,
+   "share": 0.17
+  }
+ },
+ "gpt62_multilingual_2026_07_probe_hit_vs_miss": {
+  "hit": {
+   "groups": 54,
+   "share": 0.41
+  },
+  "miss": {
+   "groups": 45,
+   "share": 0.65
+  }
+ }
+}

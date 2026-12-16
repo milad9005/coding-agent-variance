@@ -1,0 +1,539 @@
+{
+ "tercile_pass1_ranges": {
+  "T1": [
+   0.171,
+   0.465
+  ],
+  "T2": [
+   0.472,
+   0.604
+  ],
+  "T3": [
+   0.623,
+   0.645
+  ]
+ },
+ "n_pairs": 1776,
+ "gap_pp": 17.65,
+ "n_flaky": 633,
+ "n_judged": 240,
+ "n_tasks_judged": 91,
+ "n_trivial_single_candidate": 0,
+ "n_with_truncated_patch": 78,
+ "largest_patch": {
+  "n_groups": 240,
+  "flaky_groups_covered_share": 1.0,
+  "share_ci_stratified_conditional": [
+   -0.066,
+   0.141
+  ],
+  "overall_gain_pp": 0.67,
+  "gain_ci": [
+   -1.6,
+   2.99
+  ],
+  "share": 0.038,
+  "share_ci": [
+   -0.091,
+   0.169
+  ],
+  "unweighted_flaky_gain_pp": 2.4
+ },
+ "random_nonempty": {
+  "n_groups": 240,
+  "flaky_groups_covered_share": 1.0,
+  "share_ci_stratified_conditional": [
+   -0.001,
+   0.005
+  ],
+  "overall_gain_pp": 0.03,
+  "gain_ci": [
+   0.0,
+   0.09
+  ],
+  "share": 0.002,
+  "share_ci": [
+   0.0,
+   0.005
+  ],
+  "unweighted_flaky_gain_pp": 0.06
+ },
+ "oracle": {
+  "n_groups": 240,
+  "flaky_groups_covered_share": 1.0,
+  "share_ci_stratified_conditional": [
+   0.963,
+   1.053
+  ],
+  "overall_gain_pp": 17.79,
+  "gain_ci": [
+   15.47,
+   20.17
+  ],
+  "share": 1.008,
+  "share_ci": [
+   0.877,
+   1.143
+  ],
+  "unweighted_flaky_gain_pp": 50.42
+ },
+ "judges": {
+  "sonnet55": {
+   "n_groups": 240,
+   "flaky_groups_covered_share": 1.0,
+   "share_ci_stratified_conditional": [
+    0.312,
+    0.469
+   ],
+   "overall_gain_pp": 6.89,
+   "gain_ci": [
+    4.59,
+    9.24
+   ],
+   "share": 0.39,
+   "share_ci": [
+    0.26,
+    0.523
+   ],
+   "unweighted_flaky_gain_pp": 19.37,
+   "minus_largest_pp": 6.22,
+   "minus_largest_ci": [
+    3.11,
+    9.24
+   ],
+   "family": "claude",
+   "orders": 2,
+   "missing_picks": 0,
+   "first_order_label_counts": {
+    "A": 47,
+    "B": 43,
+    "C": 39,
+    "D": 66,
+    "E": 45
+   },
+   "order_agreement": 0.554,
+   "same_family_agents": {
+    "n_groups": 60,
+    "share_of_subset_oracle": 0.254,
+    "ci": [
+     0.075,
+     0.437
+    ]
+   },
+   "other_agents": {
+    "n_groups": 180,
+    "share_of_subset_oracle": 0.426,
+    "ci": [
+     0.277,
+     0.576
+    ]
+   },
+   "largest_same_family": {
+    "n_groups": 60,
+    "share_of_subset_oracle": 0.018,
+    "ci": [
+     -0.178,
+     0.206
+    ]
+   },
+   "by_config_strength_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.473,
+     "ci": [
+      0.293,
+      0.646
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.284,
+     "ci": [
+      0.088,
+      0.485
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.37,
+     "ci": [
+      0.192,
+      0.53
+     ]
+    }
+   },
+   "largest_by_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.114,
+     "ci": [
+      -0.112,
+      0.34
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": -0.059,
+     "ci": [
+      -0.298,
+      0.152
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.028,
+     "ci": [
+      -0.2,
+      0.261
+     ]
+    }
+   },
+   "truncated_groups": {
+    "n_groups": 78,
+    "share_of_subset_oracle": 0.445,
+    "ci": [
+     0.297,
+     0.615
+    ]
+   },
+   "untruncated_groups": {
+    "n_groups": 162,
+    "share_of_subset_oracle": 0.36,
+    "ci": [
+     0.196,
+     0.521
+    ]
+   },
+   "order_0_only": {
+    "n_groups": 240,
+    "flaky_groups_covered_share": 1.0,
+    "share_ci_stratified_conditional": [
+     0.286,
+     0.462
+    ],
+    "overall_gain_pp": 6.6,
+    "gain_ci": [
+     4.3,
+     8.99
+    ],
+    "share": 0.374,
+    "share_ci": [
+     0.244,
+     0.509
+    ],
+    "unweighted_flaky_gain_pp": 18.75
+   },
+   "order_1_only": {
+    "n_groups": 240,
+    "flaky_groups_covered_share": 1.0,
+    "share_ci_stratified_conditional": [
+     0.318,
+     0.495
+    ],
+    "overall_gain_pp": 7.17,
+    "gain_ci": [
+     4.59,
+     9.68
+    ],
+    "share": 0.406,
+    "share_ci": [
+     0.26,
+     0.549
+    ],
+    "unweighted_flaky_gain_pp": 20.0
+   }
+  },
+  "gpt62": {
+   "n_groups": 240,
+   "flaky_groups_covered_share": 1.0,
+   "share_ci_stratified_conditional": [
+    0.413,
+    0.564
+   ],
+   "overall_gain_pp": 8.62,
+   "gain_ci": [
+    6.47,
+    10.96
+   ],
+   "share": 0.488,
+   "share_ci": [
+    0.366,
+    0.621
+   ],
+   "unweighted_flaky_gain_pp": 23.12,
+   "minus_largest_pp": 7.95,
+   "minus_largest_ci": [
+    4.41,
+    11.47
+   ],
+   "family": "gpt",
+   "orders": 2,
+   "missing_picks": 0,
+   "first_order_label_counts": {
+    "A": 58,
+    "B": 39,
+    "C": 43,
+    "D": 56,
+    "E": 44
+   },
+   "order_agreement": 0.692,
+   "same_family_agents": {
+    "n_groups": 45,
+    "share_of_subset_oracle": 0.488,
+    "ci": [
+     0.288,
+     0.718
+    ]
+   },
+   "other_agents": {
+    "n_groups": 195,
+    "share_of_subset_oracle": 0.483,
+    "ci": [
+     0.346,
+     0.617
+    ]
+   },
+   "largest_same_family": {
+    "n_groups": 45,
+    "share_of_subset_oracle": 0.139,
+    "ci": [
+     -0.126,
+     0.411
+    ]
+   },
+   "by_config_strength_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.603,
+     "ci": [
+      0.445,
+      0.764
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.376,
+     "ci": [
+      0.164,
+      0.573
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.419,
+     "ci": [
+      0.205,
+      0.636
+     ]
+    }
+   },
+   "largest_by_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.114,
+     "ci": [
+      -0.112,
+      0.34
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": -0.059,
+     "ci": [
+      -0.298,
+      0.152
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.028,
+     "ci": [
+      -0.2,
+      0.261
+     ]
+    }
+   },
+   "truncated_groups": {
+    "n_groups": 78,
+    "share_of_subset_oracle": 0.427,
+    "ci": [
+     0.254,
+     0.602
+    ]
+   },
+   "untruncated_groups": {
+    "n_groups": 162,
+    "share_of_subset_oracle": 0.511,
+    "ci": [
+     0.345,
+     0.668
+    ]
+   },
+   "order_0_only": {
+    "n_groups": 240,
+    "flaky_groups_covered_share": 1.0,
+    "share_ci_stratified_conditional": [
+     0.423,
+     0.591
+    ],
+    "overall_gain_pp": 8.95,
+    "gain_ci": [
+     6.55,
+     11.53
+    ],
+    "share": 0.507,
+    "share_ci": [
+     0.371,
+     0.653
+    ],
+    "unweighted_flaky_gain_pp": 24.17
+   },
+   "order_1_only": {
+    "n_groups": 240,
+    "flaky_groups_covered_share": 1.0,
+    "share_ci_stratified_conditional": [
+     0.384,
+     0.554
+    ],
+    "overall_gain_pp": 8.28,
+    "gain_ci": [
+     5.97,
+     10.64
+    ],
+    "share": 0.469,
+    "share_ci": [
+     0.338,
+     0.603
+    ],
+    "unweighted_flaky_gain_pp": 22.08
+   }
+  },
+  "opus45": {
+   "n_groups": 240,
+   "flaky_groups_covered_share": 1.0,
+   "share_ci_stratified_conditional": [
+    0.17,
+    0.341
+   ],
+   "overall_gain_pp": 4.51,
+   "gain_ci": [
+    2.49,
+    6.67
+   ],
+   "share": 0.256,
+   "share_ci": [
+    0.141,
+    0.378
+   ],
+   "unweighted_flaky_gain_pp": 12.5,
+   "minus_largest_pp": 3.85,
+   "minus_largest_ci": [
+    0.84,
+    6.77
+   ],
+   "family": "claude",
+   "orders": 1,
+   "missing_picks": 0,
+   "first_order_label_counts": {
+    "A": 74,
+    "B": 46,
+    "C": 38,
+    "D": 52,
+    "E": 30
+   },
+   "order_agreement": null,
+   "same_family_agents": {
+    "n_groups": 60,
+    "share_of_subset_oracle": 0.06,
+    "ci": [
+     -0.155,
+     0.252
+    ]
+   },
+   "other_agents": {
+    "n_groups": 180,
+    "share_of_subset_oracle": 0.31,
+    "ci": [
+     0.168,
+     0.465
+    ]
+   },
+   "largest_same_family": {
+    "n_groups": 60,
+    "share_of_subset_oracle": 0.018,
+    "ci": [
+     -0.178,
+     0.206
+    ]
+   },
+   "by_config_strength_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.502,
+     "ci": [
+      0.316,
+      0.698
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.017,
+     "ci": [
+      -0.167,
+      0.205
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.132,
+     "ci": [
+      -0.058,
+      0.335
+     ]
+    }
+   },
+   "largest_by_tercile": {
+    "T1": {
+     "n_groups": 90,
+     "share_of_subset_oracle": 0.114,
+     "ci": [
+      -0.112,
+      0.34
+     ]
+    },
+    "T2": {
+     "n_groups": 75,
+     "share_of_subset_oracle": -0.059,
+     "ci": [
+      -0.298,
+      0.152
+     ]
+    },
+    "T3": {
+     "n_groups": 75,
+     "share_of_subset_oracle": 0.028,
+     "ci": [
+      -0.2,
+      0.261
+     ]
+    }
+   },
+   "truncated_groups": {
+    "n_groups": 78,
+    "share_of_subset_oracle": 0.126,
+    "ci": [
+     -0.065,
+     0.328
+    ]
+   },
+   "untruncated_groups": {
+    "n_groups": 162,
+    "share_of_subset_oracle": 0.313,
+    "ci": [
+     0.169,
+     0.464
+    ]
+   }
+  }
+ }
+}

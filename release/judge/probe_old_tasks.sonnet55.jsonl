@@ -1,0 +1,60 @@
+{"instance_id": "sympy__sympy-21612", "files": ["sympy/parsing/latex/_parse_latex_antlr.py", "sympy/parsing/tests/test_latex.py", "sympy/parsing/latex/_antlr/latexparser.py", "sympy/parsing/latex/LaTeX.g4"]}
+{"instance_id": "sympy__sympy-16597", "files": ["sympy/core/assumptions.py", "sympy/core/tests/test_assumptions.py", "sympy/assumptions/ask.py", "sympy/core/numbers.py", "sympy/functions/elementary/integers.py"]}
+{"instance_id": "sphinx-doc__sphinx-7748", "files": ["sphinx/ext/autodoc/__init__.py", "sphinx/ext/autodoc/importer.py", "doc/usage/extensions/autodoc.rst", "tests/test_ext_autodoc_configs.py", "CHANGES"]}
+{"instance_id": "matplotlib__matplotlib-24627", "files": ["lib/matplotlib/axes/_base.py", "lib/matplotlib/figure.py", "lib/matplotlib/artist.py", "lib/matplotlib/tests/test_axes.py", "lib/matplotlib/tests/test_figure.py"]}
+{"instance_id": "django__django-12965", "files": ["django/db/models/sql/compiler.py", "django/db/models/query.py", "django/db/models/deletion.py", "django/db/models/sql/subqueries.py", "django/db/models/sql/query.py"]}
+{"instance_id": "django__django-13925", "files": ["django/db/models/base.py", "django/db/models/options.py", "tests/check_framework/test_model_checks.py", "docs/releases/3.2.1.txt", "tests/invalid_models_tests/test_models.py"]}
+{"instance_id": "django__django-16502", "files": ["django/core/servers/basehttp.py", "django/test/testcases.py", "django/http/response.py", "django/core/handlers/wsgi.py", "docs/releases/1.10.8.txt"]}
+{"instance_id": "scikit-learn__scikit-learn-11310", "files": ["sklearn/model_selection/_search.py", "sklearn/model_selection/tests/test_search.py", "doc/whats_new/v0.20.rst", "examples/model_selection/plot_grid_search_digits.py", "doc/modules/grid_search.rst"]}
+{"instance_id": "sympy__sympy-16450", "files": ["sympy/simplify/simplify.py", "sympy/simplify/tests/test_simplify.py"]}
+{"instance_id": "pylint-dev__pylint-4551", "files": ["pylint/pyreverse/inspector.py", "pylint/pyreverse/diagrams.py", "pylint/pyreverse/utils.py", "pylint/pyreverse/writer.py", "pylint/pyreverse/diadefslib.py"]}
+{"instance_id": "sphinx-doc__sphinx-9281", "files": ["sphinx/util/inspect.py", "tests/test_util_inspect.py", "tests/test_ext_autodoc_configs.py", "sphinx/ext/autodoc/typehints.py", "sphinx/domains/python.py"]}
+{"instance_id": "django__django-15127", "files": ["django/contrib/messages/storage/base.py", "django/test/signals.py"]}
+{"instance_id": "django__django-14122", "files": ["django/db/models/sql/compiler.py", "tests/ordering/tests.py", "tests/aggregation/tests.py"]}
+{"instance_id": "sympy__sympy-12481", "files": ["sympy/combinatorics/permutations.py", "sympy/combinatorics/tests/test_permutations.py"]}
+{"instance_id": "sympy__sympy-21596", "files": ["sympy/sets/handlers/intersection.py", "sympy/sets/handlers/issubset.py", "sympy/sets/fancysets.py", "sympy/sets/tests/test_fancysets.py", "sympy/sets/sets.py"]}
+{"instance_id": "django__django-15280", "files": ["django/db/models/query.py", "django/db/models/fields/related_descriptors.py", "django/db/models/base.py"]}
+{"instance_id": "django__django-16631", "files": ["django/contrib/auth/base_user.py", "django/contrib/sessions/backends/base.py", "django/contrib/auth/__init__.py", "docs/ref/settings.txt", "django/utils/crypto.py"]}
+{"instance_id": "matplotlib__matplotlib-23314", "files": ["lib/mpl_toolkits/mplot3d/axes3d.py", "lib/mpl_toolkits/mplot3d/axis3d.py", "lib/mpl_toolkits/mplot3d/art3d.py"]}
+{"instance_id": "pylint-dev__pylint-7080", "files": ["pylint/lint/expand_modules.py", "pylint/lint/pylinter.py", "tests/test_self.py", "tests/lint/unittest_expand_modules.py", "doc/whatsnew/fragments/4900.bugfix"]}
+{"instance_id": "django__django-16661", "files": ["django/contrib/admin/options.py", "tests/modeladmin/tests.py", "docs/releases/1.10.1.txt"]}
+{"instance_id": "django__django-12713", "files": ["django/contrib/admin/options.py"]}
+{"instance_id": "django__django-15382", "files": ["django/db/models/expressions.py", "django/db/models/sql/where.py", "django/db/models/lookups.py", "django/db/models/sql/query.py", "django/db/models/query.py"]}
+{"instance_id": "sphinx-doc__sphinx-8621", "files": ["sphinx/roles.py", "tests/test_markup.py", "CHANGES", "doc/usage/restructuredtext/roles.rst"]}
+{"instance_id": "django__django-12419", "files": ["django/conf/global_settings.py", "django/middleware/security.py", "docs/ref/settings.txt", "docs/releases/3.1.txt", "tests/middleware/test_security.py"]}
+{"instance_id": "pydata__xarray-7393", "files": ["xarray/core/indexes.py", "xarray/core/dataset.py", "xarray/core/indexing.py", "xarray/core/variable.py", "xarray/core/dataarray.py"]}
+{"instance_id": "django__django-14011", "files": ["django/core/servers/basehttp.py", "django/test/testcases.py", "django/db/backends/sqlite3/features.py", "django/db/backends/base/creation.py", "docs/releases/3.2.1.txt"]}
+{"instance_id": "django__django-12125", "files": ["django/db/migrations/serializer.py", "django/db/migrations/writer.py", "tests/migrations/test_writer.py", "django/db/models/fields/__init__.py"]}
+{"instance_id": "django__django-13568", "files": ["django/contrib/auth/checks.py", "docs/topics/auth/customizing.txt", "docs/releases/5.1.txt", "tests/auth_tests/test_checks.py", "docs/ref/checks.txt"]}
+{"instance_id": "sympy__sympy-20428", "files": ["sympy/polys/polyclasses.py", "sympy/polys/polytools.py", "sympy/polys/densetools.py", "sympy/polys/densebasic.py", "sympy/polys/rings.py"]}
+{"instance_id": "sphinx-doc__sphinx-8035", "files": ["sphinx/ext/autodoc/__init__.py", "doc/usage/extensions/autodoc.rst", "CHANGES", "tests/test_ext_autodoc_private_members.py", "sphinx/ext/autodoc/directive.py"]}
+{"instance_id": "sympy__sympy-20801", "files": ["sympy/core/numbers.py", "sympy/logic/boolalg.py", "sympy/core/expr.py", "sympy/core/basic.py"]}
+{"instance_id": "scikit-learn__scikit-learn-25102", "files": ["sklearn/utils/_set_output.py", "sklearn/base.py", "sklearn/utils/tests/test_set_output.py", "sklearn/compose/_column_transformer.py", "sklearn/feature_selection/_base.py"]}
+{"instance_id": "matplotlib__matplotlib-14623", "files": ["lib/matplotlib/axis.py", "lib/matplotlib/scale.py", "lib/matplotlib/ticker.py", "lib/matplotlib/axes/_base.py", "lib/matplotlib/transforms.py"]}
+{"instance_id": "matplotlib__matplotlib-26342", "files": ["lib/matplotlib/contour.py", "lib/matplotlib/contour.pyi", "lib/matplotlib/collections.py", "lib/matplotlib/collections.pyi", "doc/users/next_whats_new/contourset_set_paths.rst"]}
+{"instance_id": "django__django-11095", "files": ["django/contrib/admin/options.py", "docs/ref/contrib/admin/index.txt", "docs/releases/3.0.txt", "tests/generic_inline_admin/tests.py", "tests/modeladmin/tests.py"]}
+{"instance_id": "sympy__sympy-15017", "files": ["sympy/tensor/array/ndim_array.py", "sympy/tensor/array/dense_ndim_array.py", "sympy/tensor/array/sparse_ndim_array.py"]}
+{"instance_id": "django__django-13343", "files": ["django/db/models/fields/files.py", "docs/ref/models/fields.txt", "docs/howto/custom-model-fields.txt", "docs/releases/3.1.txt"]}
+{"instance_id": "django__django-14404", "files": ["django/views/i18n.py", "django/contrib/admin/sites.py", "tests/admin_views/tests.py", "tests/admin_views/urls.py", "docs/releases/4.0.txt"]}
+{"instance_id": "django__django-11477", "files": ["django/urls/resolvers.py", "django/urls/base.py"]}
+{"instance_id": "django__django-14434", "files": ["django/db/backends/base/schema.py", "django/db/backends/ddl_references.py", "django/db/backends/postgresql/schema.py", "django/db/backends/sqlite3/schema.py", "tests/backends/test_ddl_references.py"]}
+{"instance_id": "psf__requests-6028", "files": ["requests/adapters.py", "requests/utils.py", "requests/auth.py", "requests/sessions.py", "requests/compat.py"]}
+{"instance_id": "sphinx-doc__sphinx-11510", "files": ["sphinx/directives/other.py", "sphinx/io.py", "sphinx/transforms/__init__.py", "sphinx/environment/__init__.py", "sphinx/util/parsing.py"]}
+{"instance_id": "sympy__sympy-13615", "files": ["sympy/sets/sets.py", "sympy/sets/handlers/complement.py", "sympy/sets/tests/test_sets.py"]}
+{"instance_id": "django__django-13033", "files": ["django/db/models/sql/compiler.py", "tests/ordering/tests.py", "tests/ordering/models.py", "tests/queries/tests.py", "tests/queries/models.py"]}
+{"instance_id": "matplotlib__matplotlib-24177", "files": ["lib/matplotlib/axes/_axes.py", "lib/matplotlib/axes/_base.py", "lib/matplotlib/patches.py", "lib/matplotlib/tests/test_axes.py", "lib/matplotlib/path.py"]}
+{"instance_id": "psf__requests-1142", "files": ["requests/models.py", "requests/adapters.py", "requests/sessions.py", "requests/api.py", "test_requests.py"]}
+{"instance_id": "astropy__astropy-7166", "files": ["astropy/utils/misc.py"]}
+{"instance_id": "sympy__sympy-18211", "files": ["sympy/solvers/solveset.py", "sympy/core/relational.py", "sympy/solvers/tests/test_solveset.py", "sympy/calculus/util.py", "sympy/sets/conditionset.py"]}
+{"instance_id": "django__django-13569", "files": ["django/db/models/functions/math.py", "django/db/models/sql/compiler.py", "django/db/models/expressions.py"]}
+{"instance_id": "django__django-11211", "files": ["django/contrib/contenttypes/fields.py", "django/db/models/fields/__init__.py", "django/db/models/query.py"]}
+{"instance_id": "django__django-11141", "files": ["django/db/migrations/loader.py", "django/core/management/commands/makemigrations.py", "tests/migrations/test_loader.py", "tests/migrations/test_commands.py", "docs/releases/3.1.txt"]}
+{"instance_id": "sphinx-doc__sphinx-8548", "files": ["sphinx/ext/autodoc.py"]}
+{"instance_id": "sympy__sympy-24562", "files": ["sympy/core/numbers.py", "sympy/core/tests/test_numbers.py"]}
+{"instance_id": "django__django-11999", "files": ["django/db/models/fields/__init__.py", "tests/model_fields/tests.py", "tests/model_fields/models.py"]}
+{"instance_id": "django__django-15851", "files": ["django/db/backends/postgresql/client.py", "tests/dbshell/test_postgresql.py", "docs/releases/4.1.txt"]}
+{"instance_id": "sympy__sympy-12419", "files": ["sympy/matrices/expressions/matexpr.py", "sympy/concrete/summations.py", "sympy/matrices/expressions/tests/test_matexpr.py"]}
+{"instance_id": "django__django-16901", "files": ["django/db/models/sql/where.py", "tests/xor_lookups/tests.py", "django/db/models/query_utils.py"]}
+{"instance_id": "sympy__sympy-13878", "files": ["sympy/stats/crv_types.py", "sympy/stats/tests/test_continuous_rv.py", "sympy/stats/crv.py", "sympy/stats/tests/test_rv.py", "sympy/stats/rv.py"]}
+{"instance_id": "psf__requests-2931", "files": ["requests/models.py", "requests/utils.py", "requests/adapters.py", "test_requests.py", "requests/sessions.py"]}
+{"instance_id": "django__django-11149", "files": ["django/contrib/admin/options.py", "tests/admin_inlines/tests.py", "tests/admin_inlines/models.py", "tests/admin_inlines/admin.py", "docs/releases/2.1.8.txt"]}

@@ -1,0 +1,17 @@
+{
+ "note": "difference in differences of probe hit rates, log-odds scale (judge minus Opus 4.5; 2026 tasks minus SWE-bench Verified), 0.5/n continuity correction, 2,000 bootstrap resamples",
+ "sonnet55": {
+  "did_logodds": 0.5,
+  "ci": [
+   -0.59,
+   1.46
+  ]
+ },
+ "gpt62": {
+  "did_logodds": 0.97,
+  "ci": [
+   0.15,
+   1.82
+  ]
+ }
+}

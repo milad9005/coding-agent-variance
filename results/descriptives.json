@@ -1,0 +1,76 @@
+{
+ "python_spring2026": {
+  "runs": 18468,
+  "configs": 36,
+  "tasks": 110,
+  "configs_with_5_runs_on_at_least_106_tasks": 32,
+  "configs_with_5_runs_on_all_tasks": 28,
+  "pairs_with_5_runs": 3509,
+  "distinct_model_strings": 27,
+  "scaffolds": {
+   "claude-code": 5,
+   "codex": 1,
+   "cursor": 1,
+   "junie": 1,
+   "swelike-py": 28
+  },
+  "flaky_share_by_scaffold_family": {
+   "cli": {
+    "pairs": 330,
+    "flaky_pct": 28.2
+   },
+   "junie": {
+    "pairs": 110,
+    "flaky_pct": 29.1
+   },
+   "swe_agent_style": {
+    "pairs": 3069,
+    "flaky_pct": 30.9
+   }
+  },
+  "crash_coded_runs_resolved": 263
+ },
+ "multilingual_2026_07": {
+  "runs": 8880,
+  "configs": 16,
+  "tasks": 111,
+  "configs_with_5_runs_on_at_least_106_tasks": 16,
+  "configs_with_5_runs_on_all_tasks": 16,
+  "pairs_with_5_runs": 1776,
+  "distinct_model_strings": 15,
+  "scaffolds": {
+   "claude-code": 1,
+   "codex": 1,
+   "cursor": 1,
+   "swelike": 13
+  },
+  "flaky_share_by_scaffold_family": {
+   "cli": {
+    "pairs": 333,
+    "flaky_pct": 28.8
+   },
+   "swe_agent_style": {
+    "pairs": 1443,
+    "flaky_pct": 37.2
+   }
+  },
+  "crash_coded_runs_resolved": 0,
+  "tasks_by_language_from_edited_files": {
+   "Go": 21,
+   "Java": 21,
+   "Python": 20,
+   "Rust": 25,
+   "TypeScript": 24
+  },
+  "tasks_without_language_vote": 0
+ },
+ "terminal_bench2": {
+  "trials": 28370,
+  "configs": 67,
+  "tasks": 89,
+  "pairs_with_5_runs": 5674,
+  "timed_out_pct_of_trials": 13.2,
+  "timed_out_trials_passing_pct": 16.7,
+  "single_job_configs": 43
+ }
+}

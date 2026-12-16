@@ -1,0 +1,132 @@
+{
+ "n_flaky_pairs": 633,
+ "taxonomy": {
+  "right files, wrong change": [
+   1073,
+   68.5
+  ],
+  "right files + extra files": [
+   358,
+   22.8
+  ],
+  "wrong location (no file in common with any success)": [
+   112,
+   7.1
+  ],
+  "no source change (empty or tests/docs only)": [
+   24,
+   1.5
+  ]
+ },
+ "taxonomy_by_scaffold": {
+  "swelike": {
+   "right files, wrong change": 926,
+   "wrong location (no file in common with any success)": 105,
+   "right files + extra files": 269,
+   "no source change (empty or tests/docs only)": 21
+  },
+  "claude-code": {
+   "right files, wrong change": 47,
+   "wrong location (no file in common with any success)": 3,
+   "right files + extra files": 35
+  },
+  "codex": {
+   "right files, wrong change": 60,
+   "right files + extra files": 18,
+   "wrong location (no file in common with any success)": 2,
+   "no source change (empty or tests/docs only)": 3
+  },
+  "cursor": {
+   "right files, wrong change": 40,
+   "right files + extra files": 36,
+   "wrong location (no file in common with any success)": 2
+  }
+ },
+ "success_location_noise": {
+  "shares a file": 1427,
+  "disjoint from other successes": 15
+ },
+ "paired_diffs": {
+  "src_lines": {
+   "success_mean": 81.238,
+   "fail_minus_success": 1007.02,
+   "ci95": [
+    68.314,
+    2832.283
+   ],
+   "n_pairs": 633
+  },
+  "n_src_files": {
+   "success_mean": 2.376,
+   "fail_minus_success": 82.737,
+   "ci95": [
+    19.055,
+    168.029
+   ],
+   "n_pairs": 633
+  },
+  "src_hunks": {
+   "success_mean": 6.061,
+   "fail_minus_success": 67.427,
+   "ci95": [
+    16.499,
+    134.921
+   ],
+   "n_pairs": 633
+  },
+  "n_test_files": {
+   "success_mean": 8.923,
+   "fail_minus_success": -2.132,
+   "ci95": [
+    -7.856,
+    3.13
+   ],
+   "n_pairs": 633
+  },
+  "n_doc_files": {
+   "success_mean": 0.148,
+   "fail_minus_success": 0.113,
+   "ci95": [
+    -0.117,
+    0.451
+   ],
+   "n_pairs": 633
+  },
+  "n_calls": {
+   "success_mean": 75.443,
+   "fail_minus_success": -0.092,
+   "ci95": [
+    -2.129,
+    1.987
+   ],
+   "n_pairs": 633
+  },
+  "n_test_runs": {
+   "success_mean": 8.393,
+   "fail_minus_success": -0.14,
+   "ci95": [
+    -0.536,
+    0.248
+   ],
+   "n_pairs": 633
+  },
+  "tested_after_last_edit": {
+   "success_mean": 0.587,
+   "fail_minus_success": -0.019,
+   "ci95": [
+    -0.048,
+    0.011
+   ],
+   "n_pairs": 633
+  },
+  "made_repro_script": {
+   "success_mean": 0.096,
+   "fail_minus_success": -0.008,
+   "ci95": [
+    -0.019,
+    0.002
+   ],
+   "n_pairs": 633
+  }
+ }
+}

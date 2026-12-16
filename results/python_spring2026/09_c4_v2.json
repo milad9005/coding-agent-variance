@@ -1,0 +1,75 @@
+{
+ "n_failed_runs": 1382,
+ "n_success_runs": 2383,
+ "n_tasks": 90,
+ "runs_with_junk_regions_removed": 170,
+ "indicators": {
+  "exact": {
+   "failures_pct": 40.2,
+   "successes_pct": 53.2,
+   "diff_pp": -13.1,
+   "diff_ci": [
+    -18.0,
+    -8.4
+   ]
+  },
+  "missing": {
+   "failures_pct": 46.3,
+   "successes_pct": 33.2,
+   "diff_pp": 13.2,
+   "diff_ci": [
+    8.9,
+    17.5
+   ]
+  },
+  "added": {
+   "failures_pct": 37.6,
+   "successes_pct": 24.5,
+   "diff_pp": 13.1,
+   "diff_ci": [
+    8.4,
+    18.4
+   ]
+  },
+  "disjoint": {
+   "failures_pct": 6.3,
+   "successes_pct": 1.1,
+   "diff_pp": 5.2,
+   "diff_ci": [
+    2.8,
+    8.0
+   ]
+  }
+ },
+ "pair_weighted": {
+  "n_pairs": 760,
+  "exact": {
+   "diff_pp": -10.5,
+   "ci": [
+    -14.8,
+    -6.7
+   ]
+  },
+  "missing": {
+   "diff_pp": 10.1,
+   "ci": [
+    6.3,
+    14.0
+   ]
+  },
+  "added": {
+   "diff_pp": 9.8,
+   "ci": [
+    5.2,
+    14.9
+   ]
+  },
+  "disjoint": {
+   "diff_pp": 4.9,
+   "ci": [
+    2.8,
+    7.4
+   ]
+  }
+ }
+}

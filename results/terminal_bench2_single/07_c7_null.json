@@ -1,0 +1,34 @@
+{
+ "levels": {
+  "same_observed": 76.32,
+  "same_additive": 84.04,
+  "mixed_observed": 92.89,
+  "mixed_additive": 92.65,
+  "all_or_none_pairs_observed_pct": 71.1,
+  "all_or_none_pairs_additive_pct": 53.8
+ },
+ "n_configs": 37,
+ "n_tasks": 89,
+ "pass1": 62.86,
+ "same_config_passk": 76.32,
+ "mixed_passk": 92.89,
+ "gain_pp": 16.57,
+ "gain_ci": [
+  14.21,
+  18.82
+ ],
+ "additive_null_gain_pp": 8.61,
+ "additive_null_gain_range95": [
+  7.82,
+  9.28
+ ],
+ "excess_over_null_pp": 7.97,
+ "share_of_gain_from_interaction": 0.481,
+ "null_p_value": 0.0,
+ "null_exceedances": 0,
+ "excess_ci": [
+  6.52,
+  8.93
+ ],
+ "excess_share_note": "excess = coverage gain not reproduced by an additive logit (task + config) simulated with independent runs"
+}
